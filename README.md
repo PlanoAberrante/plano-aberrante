@@ -7,4 +7,4 @@ Web estática (HTML + CSS, sin compilación), publicada con Cloudflare Pages.
 - `logo.svg`, `favicon.svg`, `yago.jpg`, `og.jpg` (imagen al compartir el enlace)
 - `sitemap.xml` y `robots.txt` para buscadores
 
-Cuando se conecte el dominio propio, hay que cambiar `https://plano-aberrante.pages.dev` por el dominio nuevo en todas las páginas, en `sitemap.xml` y en `robots.txt`.
+Dominio: https://planoaberrante.com (también https://www.planoaberrante.com y https://plano-aberrante.pages.dev).
