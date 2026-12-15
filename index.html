@@ -34,19 +34,21 @@ li[data-style="0"]{display:inline-block;transform:rotate(-3deg);color:#FF5A1F}
 <a href="#sobre-mi" style="text-decoration: none"><span data-t="navAbout">Sobre mí</span></a>
 <a href="#contacto" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; background: #FF5A1F; color: #111110; text-decoration: none; font-weight: 700"><span data-t="navCta">Hablemos</span></a>
 </nav>
-<div role="group" aria-label="Idioma" data-t-aria="langLabel" style="display: flex; border: 1.5px solid #4A4843">
-<button type="button" class="lang" data-lang="es" aria-pressed="false">ES</button>
-<button type="button" class="lang" data-lang="en" aria-pressed="false">EN</button>
-<button type="button" class="lang" data-lang="fr" aria-pressed="false">FR</button>
-<button type="button" class="lang" data-lang="it" aria-pressed="false">IT</button>
-</div>
+<select aria-label="Idioma" data-t-aria="langLabel" id="lang-select" style="min-height: 44px; padding: 0 12px; background: #111110; color: #F2EFE8; border: 1.5px solid #4A4843; border-radius: 0; font: 700 14px/1 Inter, system-ui, sans-serif; letter-spacing: 0.04em; cursor: pointer">
+<option value="es">ES · Español</option>
+<option value="en">EN · English</option>
+<option value="fr">FR · Français</option>
+<option value="it">IT · Italiano</option>
+<option value="va">VA · Valencià</option>
+<option value="gl">GL · Galego</option>
+</select>
 </div>
 </header>
 
 <!-- HERO -->
 <section style="position: relative; max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px">
 <div class="iso-hero" style="position: absolute; right: 48px; top: 520px; width: 280px"><svg aria-hidden="true" viewBox="478 234 330 188" style="display: block; width: 100%; height: auto"><g fill="none" stroke="#4A4843" stroke-width="5" stroke-miterlimit="10"><polyline points="800.7,365.2 800.7,414.2 753.1,414.2"></polyline><polyline points="751.7,242 800.7,242 800.7,289.6"></polyline><polyline points="534.7,414.2 485.7,414.2 485.7,366.6"></polyline><polyline points="485.7,291 485.7,242 533.3,242"></polyline></g><path fill="#FF5A1F" d="M717.8,307.7l-19.2,19.2L666,313l-38.5,38.5l13.8,32.7l-18.5,18.5l-54.2-134.3l14.9-14.9L717.8,307.7z M647.2,305.1l-47.9-20.3l20.2,47.9L647.2,305.1z"></path></svg></div>
-<p style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #A8A49B"><span data-t="kicker">Edición de vídeo · Cámara · Dron — Alicante / Europa</span></p>
+<p style="margin: 0 0 32px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #A8A49B"><span data-t="kicker">Edición de vídeo · Cámara · Dron — Alicante / Europa</span></p>
 <h1 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(56px, 9vw, 132px); line-height: 0.95; text-transform: uppercase; letter-spacing: 0.005em"><span data-t="h1a">Historias que no</span><br><span data-t="h1b">caben en un</span> <span style="display: inline-block; transform: rotate(-4deg); color: #FF5A1F"><span data-t="h1c">plano recto</span></span>.</h1>
 <div style="margin: 40px 0 0; max-width: 640px; padding-top: 20px; border-top: 1px solid #2E2C29">
 <p style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px"><dfn style="font-style: normal; font-size: 22px; font-weight: 700; color: #F2EFE8">plano aberrante</dfn><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #A8A49B"><span data-t="defSub">sustantivo · también «plano holandés»</span></span></p>
@@ -324,19 +326,138 @@ const COPY = {
     drone: 'Drone',
     contactKicker: 'Disponibile per nuovi progetti', contactTitle: 'Parliamone.',
     location: 'Alicante · Da remoto e in tutta Europa'
+  },
+  va: {
+      "navLabel": "Principal",
+      "navWork": "Treballs",
+      "navServices": "Serveis",
+      "navAbout": "Sobre mi",
+      "navCta": "Parlem",
+      "langLabel": "Idioma",
+      "kicker": "Edició de vídeo · Càmera · Dron — Alacant / Europa",
+      "h1a": "Històries que no",
+      "h1b": "caben en un",
+      "h1c": "pla recte",
+      "intro": "Així mire jo les històries: un poc ladejades, buscant l’angle que ningú no espera. Sóc Yago Ríos, editor i videògraf. Munte, grave i vole per a marques, festivals i creadors que viuen a l’aire lliure, en remot o allà on estiga la història.",
+      "defSub": "castellà · substantiu · el «pla holandés»",
+      "defText": "Pla en què la càmera s’inclina sobre el seu eix, de manera que l’horitzó queda tort. S’utilitza per a transmetre tensió, desequilibri o inquietud.",
+      "ctaReel": "Mira el reel",
+      "ctaProject": "Conta’m el teu projecte",
+      "playLabel": "Reprodueix el reel a Vimeo",
+      "stylesTitle": "Estils en què treballe",
+      "styles": [
+          "Aventura i muntanya",
+          "Documental",
+          "Gaming",
+          "Motor",
+          "Formació en línia",
+          "YouTube",
+          "Xarxes i vertical"
+      ],
+      "workTitle": "Treballs",
+      "workIntro": "Edició, color, càmera i dron. Cada peça amb el seu ritme: talls que encaixen i talls que descoloquen a propòsit.",
+      "tag1": "EDICIÓ · COLOR",
+      "p1": "8choplay — editor principal",
+      "tag2": "EDICIÓ · MOTION",
+      "p2": "Control 3D — canal i acadèmia",
+      "tag3": "CÀMERA · DRON",
+      "p3": "[Projecte d’aventura / muntanya]",
+      "tag4": "EDICIÓ",
+      "p4": "[Projecte de gaming o motor]",
+      "tag5": "XARXES · VERTICAL",
+      "p5": "[Peces curtes per a xarxes]",
+      "tag6": "COLOR",
+      "p6": "[Abans / després de la correcció de color]",
+      "desc": "[Descripció breu i enllaç al vídeo]",
+      "servTitle": "Què faig",
+      "s1t": "Edició en remot",
+      "s1d": "Muntatges complets, versions curtes, correcció de color, rètols i motion. Amb DaVinci Resolve, Premiere Pro i After Effects, en horari CET.",
+      "s2t": "Rodatge i dron a Europa",
+      "s2d": "Càmera, dron o editor en rodatge. Em moc amb soltesa per la muntanya, la roca i la neu: el senderisme i l’escalada són el meu terreny.",
+      "s3t": "Contingut per a xarxes",
+      "s3d": "Tràilers, aftermovies, reels i clips verticals per a festivals, marques outdoor, agències i creadors.",
+      "aboutTitle": "Hola, sóc Yago",
+      "about1": "Edite vídeo com a autònom des de 2019. M’obsessionen els detalls: el ritme d’un tall, el color d’un pla, que tot quede ben acabat. Vaig ser durant uns quants anys l’editor principal de 8choplay, treballe amb Control 3D (ara sobretot en la seua acadèmia) i he col·laborat en projectes amb la FIA, Electronic Arts, Nintendo i Ubisoft.",
+      "about2": "Visc a Alacant, amb les seues serres a un pas. El meu temps lliure se’n va a la muntanya: senderisme i escalada, sense pretensions de professional, només pel gust de pujar. Crec que això es nota quan conte històries de gent que viu allà fora.",
+      "about3": "Plano Aberrante, «pla aberrant» en castellà, és la meua manera de mirar: el pla tort, la presa que no ix al manual, el tall que descoloca just el necessari. Si la teua història no cap en un pla recte, m’agradaria conéixer-la.",
+      "camera": "Gravació amb càmera",
+      "drone": "Dron",
+      "contactKicker": "Disponible per a nous projectes",
+      "contactTitle": "Parlem.",
+      "location": "Alacant · En remot i a tota Europa"
+  },
+  gl: {
+      "navLabel": "Principal",
+      "navWork": "Traballos",
+      "navServices": "Servizos",
+      "navAbout": "Sobre min",
+      "navCta": "Falemos",
+      "langLabel": "Idioma",
+      "kicker": "Edición de vídeo · Cámara · Dron — Alacant / Europa",
+      "h1a": "Historias que non",
+      "h1b": "caben nun",
+      "h1c": "plano recto",
+      "intro": "Así miro eu as historias: un pouco ladeadas, buscando o ángulo que ninguén espera. Son Yago Ríos, editor e videógrafo. Monto, gravo e voo para marcas, festivais e creadores que viven ao aire libre, en remoto ou alí onde estea a historia.",
+      "defSub": "castelán · substantivo · o «plano holandés»",
+      "defText": "Plano no que a cámara se inclina sobre o seu eixe, de xeito que o horizonte queda torto. Úsase para transmitir tensión, desequilibrio ou inquietude.",
+      "ctaReel": "Ver o reel",
+      "ctaProject": "Cóntame o teu proxecto",
+      "playLabel": "Reproducir o reel en Vimeo",
+      "stylesTitle": "Estilos nos que traballo",
+      "styles": [
+          "Aventura e montaña",
+          "Documental",
+          "Gaming",
+          "Motor",
+          "Formación en liña",
+          "YouTube",
+          "Redes e vertical"
+      ],
+      "workTitle": "Traballos",
+      "workIntro": "Edición, cor, cámara e dron. Cada peza co seu ritmo: cortes que encaixan e cortes que descolocan a propósito.",
+      "tag1": "EDICIÓN · COR",
+      "p1": "8choplay — editor principal",
+      "tag2": "EDICIÓN · MOTION",
+      "p2": "Control 3D — canle e academia",
+      "tag3": "CÁMARA · DRON",
+      "p3": "[Proxecto de aventura / montaña]",
+      "tag4": "EDICIÓN",
+      "p4": "[Proxecto de gaming ou motor]",
+      "tag5": "REDES · VERTICAL",
+      "p5": "[Pezas curtas para redes]",
+      "tag6": "COR",
+      "p6": "[Antes / despois da corrección de cor]",
+      "desc": "[Descrición breve e ligazón ao vídeo]",
+      "servTitle": "Que fago",
+      "s1t": "Edición en remoto",
+      "s1d": "Montaxes completas, versións curtas, corrección de cor, rótulos e motion. Con DaVinci Resolve, Premiere Pro e After Effects, en horario CET.",
+      "s2t": "Rodaxe e dron en Europa",
+      "s2d": "Cámara, dron ou editor en rodaxe. Móvome con soltura na montaña, na rocha e na neve: o sendeirismo e a escalada son o meu terreo.",
+      "s3t": "Contido para redes",
+      "s3d": "Tráilers, aftermovies, reels e clips verticais para festivais, marcas outdoor, axencias e creadores.",
+      "aboutTitle": "Ola, son Yago",
+      "about1": "Edito vídeo como autónomo desde 2019. Obsesiónanme os detalles: o ritmo dun corte, a cor dun plano, que todo quede ben acabado. Fun durante varios anos o editor principal de 8choplay, traballo con Control 3D (agora sobre todo na súa academia) e colaborei en proxectos coa FIA, Electronic Arts, Nintendo e Ubisoft.",
+      "about2": "Vivo en Alacant, coas súas serras a un paso. O meu tempo libre vai para a montaña: sendeirismo e escalada, sen pretensións de profesional, só polo gusto de subir. Creo que iso se nota cando conto historias de xente que vive aí fóra.",
+      "about3": "Plano Aberrante é a miña maneira de mirar: o plano torto, a toma que non sae no manual, o corte que descoloca xusto o necesario. Se a túa historia non cabe nun plano recto, gustaríame coñecela.",
+      "camera": "Gravación con cámara",
+      "drone": "Dron",
+      "contactKicker": "Dispoñible para novos proxectos",
+      "contactTitle": "Falemos.",
+      "location": "Alacant · En remoto e en toda Europa"
   }
 };
 
 function setLang(l){
-  const t=COPY[l]||COPY.es; document.documentElement.lang=l;
+  const t=COPY[l]||COPY.es; document.documentElement.lang=(l==='va'?'ca-ES-valencia':l);
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});
   document.querySelectorAll('[data-t-aria]').forEach(e=>{e.setAttribute('aria-label',t[e.dataset.tAria])});
   document.querySelectorAll('[data-style]').forEach(e=>{e.textContent=t.styles[+e.dataset.style]});
-  document.querySelectorAll('.lang').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false'));
+  const sel=document.getElementById('lang-select'); if(sel) sel.value=l;
   try{localStorage.setItem('lang',l)}catch(e){}
 }
-document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+document.getElementById('lang-select').addEventListener('change',e=>setLang(e.target.value));
 let start='es';try{start=localStorage.getItem('lang')||(navigator.language||'es').slice(0,2)}catch(e){}
+if(start==='ca')start='va';
 setLang(COPY[start]?start:'es');
 </script>
 </body>
