@@ -27,9 +27,8 @@
 <meta property="og:locale" content="ca_ES">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Plano Aberrante", "url": "https://planoaberrante.com/va/", "image": "https://planoaberrante.com/og.jpg", "logo": "https://planoaberrante.com/logo.svg", "description": "Editor de vídeo i videògraf a Alacant especialitzat en muntanya, aventura i outdoor. Edició en remot, càmera i dron a tota Europa. Projectes per a la FIA, EA, Nintendo i Ubisoft.", "priceRange": "€€", "address": {"@type": "PostalAddress", "addressLocality": "Alicante", "addressRegion": "Comunidad Valenciana", "addressCountry": "ES"}, "areaServed": [{"@type": "Country", "name": "España"}, {"@type": "Place", "name": "Europa"}], "founder": {"@type": "Person", "name": "Yago Ríos Brea", "jobTitle": "Editor de vídeo y videógrafo", "image": "https://planoaberrante.com/yago.jpg", "knowsAbout": ["Edición de vídeo", "Corrección de color", "Motion graphics", "Grabación con dron", "DaVinci Resolve", "Adobe Premiere Pro", "Adobe After Effects"]}, "inLanguage": "ca-ES-valencia"}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/anton.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 body{margin:0;background:#111110}
 a{color:#F2EFE8}a:hover{color:#FFFFFF}
@@ -39,6 +38,12 @@ html{scroll-behavior:smooth}
 li[data-style]:nth-child(even){color:transparent;-webkit-text-stroke:1.5px #F2EFE8}
 li[data-style]:nth-child(odd){color:#F2EFE8}
 li[data-style="0"]{display:inline-block;transform:rotate(-3deg);color:#FF5A1F}
+.yt-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.yt-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:linear-gradient(to top,rgba(17,17,16,.85),rgba(17,17,16,.15) 60%);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#F2EFE8;font:13px/1.3 "JetBrains Mono",monospace;letter-spacing:.06em}
+.yt-note{position:absolute;left:0;right:0;bottom:14px;text-align:center}
+.yt-tri{width:64px;height:64px;border-radius:50%;background:#FF5A1F;position:relative;transition:transform .2s}
+.yt-tri::after{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #111110}
+.yt-play:hover .yt-tri,.yt-play:focus-visible .yt-tri{transform:scale(1.08)}
 </style>
 </head>
 <body>
@@ -130,7 +135,7 @@ li[data-style="0"]{display:inline-block;transform:rotate(-3deg);color:#FF5A1F}
 <p style="margin: 6px 0 0; color: #A8A49B; font-size: 15px">[Descripció breu i enllaç al vídeo]</p>
 </article>
 <article>
-<div style="position: relative; width: 100%; aspect-ratio: 16 / 9; background: #23211E"><iframe src="https://www.youtube-nocookie.com/embed/1vr6HKrEsIU?rel=0" title="«René» — Diana Wondy" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+<div class="yt-facade" data-yt="1vr6HKrEsIU" data-title="«René» — Diana Wondy" style="position: relative; width: 100%; aspect-ratio: 16 / 9; background: #23211E"><img class="yt-poster" src="https://i.ytimg.com/vi/1vr6HKrEsIU/maxresdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')"><button type="button" class="yt-play" aria-label="Reprodueix el vídeo de YouTube"><span class="yt-tri" aria-hidden="true"></span><span class="yt-note">En reproduir-lo es carregarà YouTube</span></button></div>
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #FF5A1F">CÀMERA · EDICIÓ · COLOR</p>
 <h3 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 700">«René» — Diana Wondy</h3>
 <p style="margin: 6px 0 0; color: #A8A49B; font-size: 15px">Videodansa · «René» de Residente</p>
@@ -218,12 +223,14 @@ li[data-style="0"]{display:inline-block;transform:rotate(-3deg);color:#FF5A1F}
 
 <footer style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #8C887F">
 <span style="display: inline-flex; align-items: center; gap: 12px"><svg aria-hidden="true" viewBox="478 234 330 188" style="display: block; width: 44px; height: auto"><g fill="none" stroke="#8C887F" stroke-width="5" stroke-miterlimit="10"><polyline points="800.7,365.2 800.7,414.2 753.1,414.2"></polyline><polyline points="751.7,242 800.7,242 800.7,289.6"></polyline><polyline points="534.7,414.2 485.7,414.2 485.7,366.6"></polyline><polyline points="485.7,291 485.7,242 533.3,242"></polyline></g><path fill="#8C887F" d="M717.8,307.7l-19.2,19.2L666,313l-38.5,38.5l13.8,32.7l-18.5,18.5l-54.2-134.3l14.9-14.9L717.8,307.7z M647.2,305.1l-47.9-20.3l20.2,47.9L647.2,305.1z"></path></svg>© 2026 Plano Aberrante · Yago Ríos Brea</span>
+<nav aria-label="Legal" style="display: flex; flex-wrap: wrap; gap: 16px"><a href="/aviso-legal/" style="color: #8C887F">Avís legal</a><a href="/privacidad/" style="color: #8C887F">Privacitat</a><a href="/cookies/" style="color: #8C887F">Galetes</a></nav>
 <span>[planoaberrante.com]</span>
 </footer>
 
 </div>
 <script>
 document.getElementById('lang-select').addEventListener('change',function(e){location.href=e.target.value});
+document.querySelectorAll('.yt-facade').forEach(function(d){d.querySelector('button').addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+d.dataset.yt+'?autoplay=1&rel=0';f.title=d.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';d.replaceChildren(f);});});
 </script>
 </body>
 </html>
