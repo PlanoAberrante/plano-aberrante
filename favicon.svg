@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#111110"/><g transform="translate(5 15) scale(0.164)"><g transform="translate(-478 -234)">
+
+<g>
+	<g>
+		<g>
+			<g>
+				<polyline fill="none" stroke="#F2EFE8" stroke-width="5" stroke-miterlimit="10" points="800.7,365.2 800.7,412.8 800.7,414.2 753.1,414.2 				"/>
+				<polyline fill="none" stroke="#F2EFE8" stroke-width="5" stroke-miterlimit="10" points="751.7,242 799.3,242 800.7,242 800.7,289.6 				"/>
+				<polyline fill="none" stroke="#F2EFE8" stroke-width="5" stroke-miterlimit="10" points="534.7,414.2 487.1,414.2 485.7,414.2 485.7,366.6 				"/>
+				<polyline fill="none" stroke="#F2EFE8" stroke-width="5" stroke-miterlimit="10" points="485.7,291 485.7,243.4 485.7,242 533.3,242 				"/>
+			</g>
+			<g>
+				<path fill="#FF5A1F" d="M717.8,307.7l-19.2,19.2L666,313l-38.5,38.5l13.8,32.7l-18.5,18.5l-54.2-134.3l14.9-14.9L717.8,307.7z M647.2,305.1
+					l-47.9-20.3l20.2,47.9L647.2,305.1z"/>
+			</g>
+		</g>
+	</g>
+</g>
+</g></g></svg>
