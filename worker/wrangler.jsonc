@@ -1,0 +1,12 @@
+{
+  // Worker que recibe el formulario de contacto de planoaberrante.com y lo envía por correo.
+  // Solo se llama desde la Pages Function /api/contact mediante un service binding.
+  "name": "plano-aberrante-contacto",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // El destinatario (TO_EMAIL) se define como variable en el panel de Cloudflare, no aquí.
+  "send_email": [{ "name": "MAILER" }],
+  "keep_vars": true
+}
