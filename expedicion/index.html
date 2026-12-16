@@ -27,7 +27,7 @@ a{color:#F2EFE8}
 .ridge svg{display:block;width:100%;height:auto}
 .r3{bottom:0}.r2{bottom:0}.r1{bottom:0}
 /* Contenido */
-main{position:relative;z-index:2}
+main{position:relative;z-index:2;display:flex;flex-direction:column-reverse}
 .camp{min-height:100vh;display:flex;align-items:center;padding:16vh calc(max(28px,(100vw - 1120px)/2) + 110px) 16vh max(28px,(100vw - 1120px)/2)}
 .card{width:100%;position:relative}
 .sign{display:flex;align-items:center;gap:14px;margin:0 0 26px}
@@ -126,6 +126,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-bottom-color:#FF5A1F
  form{grid-template-columns:1fr}.top img{width:120px}.hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flag path.f{animation:none}}
+#base{min-height:100vh;box-sizing:border-box;padding-top:9vh!important;padding-bottom:33vh!important}#base h1{font-size:clamp(42px,5vw,76px)}#base .site{height:30vh}
+@media (max-width:760px){#base{padding-top:86px!important;padding-bottom:calc(22vh + 40px)!important}#base .site{height:22vh}#base h1{font-size:34px}#base .hero p{font-size:14px;line-height:1.5}#base .sign em,#base .k{display:none}#base .row{flex-wrap:nowrap;gap:8px}#base .row .btn{padding:11px 12px;font-size:13px;white-space:nowrap}#base .reel{aspect-ratio:16/8;height:auto}#base .reel button{height:100%}#base .hero{gap:18px}}
 </style>
 </head>
 <body>
@@ -142,7 +144,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-bottom-color:#FF5A1F
   <svg class="climber" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#FF5A1F"/><path d="M14 6a2.2 2.2 0 110 4.4A2.2 2.2 0 0114 6zm-2.6 5.6h4.2l2.4 4.6-1.6.8-1.6-2.8v2.6l2.2 5.2-1.8.8-2.4-5-1.4 5H9.6l1.8-6.8v-2.2l-1.4 1.8-1.6-1.2z" fill="#111110"/></svg>
  </div>
 </nav>
-<div class="hint mono" id="hint">Haz scroll para subir ↓</div>
+<div class="hint mono" id="hint">Sube haciendo scroll hacia arriba ↑</div>
 
 <main id="main">
  <section class="camp" id="base" data-alt="600" data-name="Campo base">
@@ -153,7 +155,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-bottom-color:#FF5A1F
      <p class="k mono">Editor de vídeo y videógrafo en Alicante · Cámara · Dron</p>
      <h1>Historias que no caben en un <span>plano recto</span></h1>
      <p>Esta es la ruta de Plano Aberrante. En cada campamento hay una parte de mi trabajo, y en la cima, la forma de hablar conmigo.</p>
-     <div class="row"><a class="btn pri" href="#c1">Empezar la subida ↓</a><a class="btn" href="#cima">Ir directo a la cima</a></div>
+     <div class="row"><a class="btn pri" href="#c1">Empezar la subida ↑</a><a class="btn" href="#cima">Ir directo a la cima</a></div>
     </div>
     <div class="reel" id="reel"><button type="button" aria-label="Reproducir el reel (se cargará Vimeo)" style="background-image:url('/thumbs/camino.webp')"><b>▶</b></button></div>
    </div>
@@ -244,18 +246,23 @@ var r1=document.getElementById('r1'),r2=document.getElementById('r2'),r3=documen
 function upd(){var max=root.scrollHeight-innerHeight,p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
  /* altitud: interpola entre campamentos según qué sección está a media pantalla */
  var mid=scrollY+innerHeight*.5,cs=camps.map(function(c){return c.offsetTop+c.offsetHeight/2}),alt=+camps[0].dataset.alt,name=camps[0].dataset.name;
- if(mid>=cs[cs.length-1]){alt=+camps[cs.length-1].dataset.alt;name=camps[cs.length-1].dataset.name}
- else for(var i=0;i<cs.length-1;i++){if(mid>=cs[i]&&mid<cs[i+1]){var t=(mid-cs[i])/(cs[i+1]-cs[i]);alt=+camps[i].dataset.alt+t*(camps[i+1].dataset.alt-camps[i].dataset.alt);name=t<.5?camps[i].dataset.name:camps[i+1].dataset.name;break}}
+ if(mid<=cs[cs.length-1]){alt=+camps[cs.length-1].dataset.alt;name=camps[cs.length-1].dataset.name}
+ else for(var i=0;i<cs.length-1;i++){if(mid<=cs[i]&&mid>cs[i+1]){var t=(cs[i]-mid)/(cs[i]-cs[i+1]);alt=+camps[i].dataset.alt+t*(camps[i+1].dataset.alt-camps[i].dataset.alt);name=t<.5?camps[i].dataset.name:camps[i+1].dataset.name;break}}
  alt=Math.max(ALT0,Math.min(ALT1,alt));var q=(alt-ALT0)/(ALT1-ALT0);
  root.style.setProperty('--p',q);num.firstChild.nodeValue=Math.round(alt).toLocaleString('es-ES');cn.textContent=name;
  camps.forEach(function(c){c._m.classList.toggle('reached',+c.dataset.alt<=alt+1)});
  /* cielo: noche → amanecer en la cima */
  root.style.setProperty('--s1',mix('#0b0d13','#3b2a3a',q));root.style.setProperty('--s2',mix('#151a26','#a4513a',q));root.style.setProperty('--s3',mix('#2a2433','#ffb36b',q));
  root.style.setProperty('--st',String(1-q*1.1));root.style.setProperty('--sun',String(q));root.style.setProperty('--so',String(Math.max(0,(q-.35)/.65)));
- root.style.setProperty('--hint',String(scrollY>40?0:1));
+ root.style.setProperty('--hint',String(scrollY<max-40?0:1));
  /* parallax: al subir, las montañas quedan por debajo */
  r1.style.transform='translateY('+(q*42)+'vh)';r2.style.transform='translateY('+(q*28)+'vh)';r3.style.transform='translateY('+(q*16)+'vh)';
 }
+/* se empieza abajo, en el campo base: para subir se hace scroll hacia arriba */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function toBase(){if(location.hash)return;root.style.scrollBehavior='auto';scrollTo(0,root.scrollHeight);root.style.scrollBehavior=''}
+toBase();var moved=false;addEventListener('wheel',function(){moved=true},{passive:true,once:true});addEventListener('touchstart',function(){moved=true},{passive:true,once:true});addEventListener('keydown',function(){moved=true},{once:true});
+addEventListener('load',function(){if(!moved)toBase();upd()});
 addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('here')})},{threshold:.35});camps.forEach(function(c){io.observe(c)});function sky(){document.getElementById('starsvg').setAttribute('preserveAspectRatio',innerWidth<innerHeight?'xMaxYMin slice':'xMidYMin slice')}addEventListener('resize',function(){sky();upd()});sky();upd();
 document.querySelector('#reel button').onclick=function(){document.getElementById('reel').innerHTML='<iframe src="https://player.vimeo.com/video/1239454859?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Reel de Plano Aberrante"></iframe>'};
