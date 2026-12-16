@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monta tu plano · Plano Aberrante</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#111110">
+<link rel="preload" href="/fonts/anton.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#111110;color:#F2EFE8;font-family:Inter,system-ui,sans-serif}
+a{color:#F2EFE8}
+.w{max-width:1100px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;max-width:1100px;margin:0 auto}
+header img{width:160px;height:auto;display:block}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.k{margin:12px 0 10px;font-size:13px;color:#A8A49B}
+h1{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,6vw,72px);line-height:.95;text-transform:uppercase}
+h1 span{display:inline-block;transform:rotate(-3deg);color:#FF5A1F}
+.lead{max-width:680px;margin:14px 0 24px;font-size:18px;line-height:1.6;color:#CFCBC2}
+
+/* Visor */
+.studio{display:grid;gap:18px}
+@media (min-width:900px){.studio{grid-template-columns:1.7fr 1fr;align-items:start}.studio>.viewer{grid-column:1;grid-row:1}.studio>.side{grid-column:2;grid-row:1}.studio>.bar,.studio>.timeline,.studio>.hint{grid-column:1/-1}.side .bin{grid-template-columns:repeat(2,1fr)}}
+.viewer{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;border:1px solid #2E2C29}
+.viewer .frame{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0}
+.viewer .frame.on{opacity:1}
+.viewer .frame.kb0{animation:kb0 var(--d,1.8s) linear forwards}
+.viewer .frame.kb1{animation:kb1 var(--d,1.8s) linear forwards}
+.viewer .frame.kb2{animation:kb2 var(--d,1.8s) linear forwards}
+.viewer .frame.kb3{animation:kb3 var(--d,1.8s) linear forwards}
+@keyframes kb0{from{transform:scale(1.05) translate(0,0)}to{transform:scale(1.18) translate(-2%,-1%)}}
+@keyframes kb1{from{transform:scale(1.2) translate(2%,0)}to{transform:scale(1.06) translate(-1%,1%)}}
+@keyframes kb2{from{transform:scale(1.08) translate(-2%,1%)}to{transform:scale(1.16) translate(2%,-1%)}}
+@keyframes kb3{from{transform:scale(1.15) rotate(-1deg)}to{transform:scale(1.04) rotate(0deg)}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:flash .18s ease-out}
+@keyframes flash{from{opacity:.35}to{opacity:0}}
+.hud{position:absolute;font-size:12px;color:#F2EFE8;text-shadow:0 1px 3px #000;z-index:3}
+.hud.tl{top:14px;left:16px;display:flex;align-items:center;gap:8px}
+.hud.tr{top:14px;right:16px}
+.hud.bl{bottom:14px;left:16px}
+.rec{width:9px;height:9px;border-radius:50%;background:#FF5A1F;opacity:.25}
+.playing .rec{opacity:1;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;color:#A8A49B;z-index:2}
+.idle b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(26px,4vw,44px);color:#F2EFE8;text-transform:uppercase;transform:rotate(-2deg)}
+.end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;background:rgba(17,17,16,.88);z-index:4}
+.end.on{display:flex}
+.end b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(28px,4.4vw,52px);text-transform:uppercase;line-height:1}
+.end p{margin:0;max-width:520px;color:#CFCBC2;line-height:1.55}
+
+/* Controles */
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:1.5px solid #F2EFE8;background:transparent;color:#F2EFE8;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.pri{background:#FF5A1F;border-color:#FF5A1F;color:#111110}
+.btn:hover{background:#F2EFE8;border-color:#F2EFE8;color:#111110}
+.btn:disabled{opacity:.35;cursor:not-allowed;background:transparent;color:#F2EFE8;border-color:#F2EFE8}
+.tc{font-size:15px;color:#F2EFE8}
+
+/* Línea de tiempo */
+.timeline{background:#1B1A18;border:1px solid #2E2C29;padding:10px 12px 14px}
+.ruler{position:relative;height:18px;font-size:10px;color:#8C887F;display:grid;grid-template-columns:repeat(4,1fr)}
+.ruler span{border-left:1px solid #3A3834;padding-left:4px}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lab{font-size:10px;color:#8C887F;margin:0 0 6px}
+.slot{position:relative;aspect-ratio:16/9;border:1.5px dashed #4A4741;background:#151413;display:flex;align-items:center;justify-content:center;color:#6E6A63;font-size:11px;cursor:pointer;overflow:hidden;transition:border-color .2s,background .2s}
+.slot.hot,.slot:focus-visible{border-color:#FF5A1F;background:#22190F;outline:none}
+.slot.filled{border-style:solid;border-color:#3A3834}
+.slot .clip{position:absolute;inset:0}
+.playhead{position:absolute;top:-4px;bottom:-4px;width:2px;background:#FF5A1F;left:0;opacity:0;pointer-events:none;z-index:5;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.playing .playhead{opacity:1}
+
+/* Clips */
+.bin{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.clip{position:relative;aspect-ratio:16/9;background-size:cover;background-position:center;border:0;padding:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.clip::after{content:attr(data-label);position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:500 10px/1.2 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#F2EFE8;text-align:left}
+.bin .clip{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.bin .clip:hover,.bin .clip:focus-visible{transform:rotate(-1.5deg);box-shadow:6px 6px 0 #FF5A1F;outline:none}
+.bin .clip.sel{transform:rotate(-1.5deg);box-shadow:6px 6px 0 #FF5A1F}
+.bin .clip.used{opacity:.35}
+.ghost{position:fixed;z-index:50;width:150px;aspect-ratio:16/9;background-size:cover;background-position:center;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:8px 8px 0 #FF5A1F;opacity:.95}
+.hint{font-size:14px;color:#A8A49B;margin:0}
+footer{padding:44px 28px 40px;max-width:1100px;margin:0 auto;font-size:13px;color:#8C887F}
+@media (max-width:760px){.bin{grid-template-columns:repeat(3,1fr)}.w,header{padding-left:18px;padding-right:18px}.ruler{font-size:9px}}
+@media (prefers-reduced-motion:reduce){.viewer .frame{animation:none!important}}
+</style>
+</head>
+<body>
+<header><a href="/" aria-label="Plano Aberrante · Inicio"><img src="/logo.svg" alt="Plano Aberrante" width="160" height="37"></a><a class="mono" href="/#contacto" style="font-size:13px">Contacto</a></header>
+<main class="w">
+<p class="k mono">Prueba · Monta tu plano</p>
+<h1>Monta tu <span>plano</span></h1>
+<p class="lead">Arrastra cuatro clips a la línea de tiempo (o tócalos y luego toca un hueco), ordénalos como quieras y dale al play. Así empieza cada montaje.</p>
+
+<div class="studio" id="studio">
+  <div class="viewer" id="viewer" aria-live="polite">
+    <div class="idle" id="idle"><b>Sin señal</b><span>Pon al menos un clip en la línea de tiempo</span></div>
+    <div class="flash" id="flash"></div>
+    <div class="hud tl mono"><span class="rec"></span>REC</div>
+    <div class="hud tr mono" id="hudclip">—</div>
+    <div class="hud bl mono">PLANO ABERRANTE · 25 FPS</div>
+    <div class="end" id="end">
+      <b>Montaje listo</b>
+      <p>Esto es solo el orden de los planos. El ritmo, el color, el sonido y el momento exacto de cada corte son lo que convierte un montaje en una historia.</p>
+      <div class="btns"><a class="btn pri" href="/#contacto">Hagamos el tuyo</a><button class="btn" id="again" type="button">Volver a verlo</button></div>
+    </div>
+  </div>
+
+  <div class="side"><p class="lab mono" style="margin:0 0 8px">Clips</p><div class="bin" id="bin"></div></div>
+
+  <div class="bar">
+    <div class="btns">
+      <button class="btn pri" id="play" type="button" disabled>▶ Reproducir</button>
+      <button class="btn" id="auto" type="button">Montaje sugerido</button>
+      <button class="btn" id="clear" type="button">Vaciar</button>
+    </div>
+    <span class="tc mono" id="tc">00:00:00:00</span>
+  </div>
+
+  <div class="timeline">
+    <p class="lab mono">V1 · Línea de tiempo</p>
+    <div class="ruler mono"><span>00:00</span><span>00:01</span><span>00:03</span><span>00:05</span></div>
+    <div class="track" id="track">
+      <div class="playhead" id="ph"></div>
+    </div>
+  </div>
+
+
+</div>
+</main>
+<footer>© 2026 Plano Aberrante · Yago Ríos Brea · <a href="/">planoaberrante.com</a></footer>
+
+<script>
+(function(){
+var CLIPS=[
+ {id:'fia',label:'Motor · FIA',src:'/thumbs/fia.webp'},
+ {id:'camino',label:'Dron · El Camino',src:'/thumbs/camino.webp'},
+ {id:'rene',label:'Danza · René',src:'https://i.ytimg.com/vi/1vr6HKrEsIU/maxresdefault.jpg'},
+ {id:'noche',label:'Pintura · La Noche',src:'/thumbs/noche.webp'},
+ {id:'vikingo',label:'Gaming · 8choPlay',src:'https://i.ytimg.com/vi/ibkmJLIk-AY/sddefault.jpg'},
+ {id:'c3d',label:'YouTube · Control 3D',src:'https://i.ytimg.com/vi/qiYNsbXgvXQ/maxresdefault.jpg'}
+];
+var SUG=['camino','fia','rene','noche'];
+var DUR=1800, N=4;
+var tl=[null,null,null,null], sel=null, playing=false, raf=0, timers=[];
+var bin=document.getElementById('bin'), track=document.getElementById('track'), viewer=document.getElementById('viewer');
+var byId={}; CLIPS.forEach(function(c){byId[c.id]=c});
+
+function clipEl(c,from){var b=document.createElement('button');b.type='button';b.className='clip';b.dataset.id=c.id;b.dataset.from=from;b.dataset.label=c.label;b.style.backgroundImage='url("'+c.src+'")';b.setAttribute('aria-label',c.label);return b}
+function render(){
+  bin.innerHTML='';CLIPS.forEach(function(c){var e=clipEl(c,'bin');if(tl.indexOf(c.id)>=0)e.classList.add('used');if(sel&&sel.id===c.id&&sel.from==='bin')e.classList.add('sel');bin.appendChild(e)});
+  [].slice.call(track.querySelectorAll('.slot')).forEach(function(s){s.remove()});
+  for(var i=0;i<N;i++){var s=document.createElement('div');s.className='slot';s.tabIndex=0;s.dataset.slot=i;s.setAttribute('role','button');
+    if(tl[i]){s.classList.add('filled');var e=clipEl(byId[tl[i]],'slot');e.dataset.slot=i;s.appendChild(e);s.setAttribute('aria-label','Hueco '+(i+1)+': '+byId[tl[i]].label)}
+    else{s.textContent='Plano '+(i+1);s.setAttribute('aria-label','Hueco '+(i+1)+' vacío')}
+    track.appendChild(s)}
+  document.getElementById('play').disabled=!tl.some(Boolean);
+}
+function place(id,slot,fromSlot){
+  if(fromSlot!=null&&fromSlot!==''){var o=tl[slot];tl[slot]=tl[fromSlot];tl[fromSlot]=o}
+  else{var ex=tl.indexOf(id);if(ex>=0)tl[ex]=null;tl[slot]=id}
+  sel=null;stop();render();
+}
+
+/* Arrastrar y tocar */
+var drag=null;
+document.addEventListener('pointerdown',function(e){var c=e.target.closest('.clip');if(!c||playing)return;
+  drag={id:c.dataset.id,from:c.dataset.from,slot:c.dataset.slot,x:e.clientX,y:e.clientY,moved:false,ghost:null};
+});
+document.addEventListener('pointermove',function(e){if(!drag)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.moved=true;var g=document.createElement('div');g.className='ghost';g.style.backgroundImage='url("'+byId[drag.id].src+'")';document.body.appendChild(g);drag.ghost=g}
+  if(drag.moved){e.preventDefault();drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';
+    [].forEach.call(track.querySelectorAll('.slot'),function(s){s.classList.remove('hot')});
+    var u=document.elementFromPoint(e.clientX,e.clientY),s=u&&u.closest('.slot');if(s)s.classList.add('hot')}
+},{passive:false});
+document.addEventListener('pointerup',function(e){if(!drag)return;var d=drag;drag=null;
+  if(d.ghost){d.ghost.remove();[].forEach.call(track.querySelectorAll('.slot'),function(s){s.classList.remove('hot')});
+    var u=document.elementFromPoint(e.clientX,e.clientY),s=u&&u.closest('.slot');
+    if(s)place(d.id,+s.dataset.slot,d.from==='slot'?+d.slot:null);
+    else if(d.from==='slot'){tl[+d.slot]=null;stop();render()}
+    return}
+  /* toque */
+  var target=e.target.closest('.slot');
+  if(d.from==='slot'&&sel&&sel.from==='bin'){place(sel.id,+d.slot,null);return}
+  if(d.from==='slot'){tl[+d.slot]=null;stop();render();return}
+  sel=(sel&&sel.id===d.id)?null:{id:d.id,from:'bin'};render();
+});
+track.addEventListener('click',function(e){var s=e.target.closest('.slot');if(!s||e.target.closest('.clip'))return;if(sel)place(sel.id,+s.dataset.slot,null)});
+track.addEventListener('keydown',function(e){var s=e.target.closest('.slot');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(sel)place(sel.id,+s.dataset.slot,null);else if(tl[+s.dataset.slot]){tl[+s.dataset.slot]=null;render()}}});
+bin.addEventListener('keydown',function(e){var c=e.target.closest('.clip');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=(sel&&sel.id===c.dataset.id)?null:{id:c.dataset.id,from:'bin'};render();var n=bin.querySelector('[data-id="'+c.dataset.id+'"]');n&&n.focus()}});
+
+/* Reproducción */
+function tc(ms){var f=Math.floor(ms/40),s=Math.floor(f/25);f%=25;function p(n){return(n<10?'0':'')+n}return '00:00:'+p(s)+':'+p(f)}
+function stop(){playing=false;cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[];document.getElementById('studio').classList.remove('playing');document.getElementById('end').classList.remove('on')}
+function play(){
+  var seq=tl.filter(Boolean);if(!seq.length)return;stop();playing=true;
+  var studio=document.getElementById('studio');studio.classList.add('playing');
+  document.getElementById('idle').style.display='none';
+  [].forEach.call(viewer.querySelectorAll('.frame'),function(f){f.remove()});
+  var slots=tl.map(function(id,i){return id?i:null}).filter(function(i){return i!==null});
+  var total=seq.length*DUR,t0=performance.now(),ph=document.getElementById('ph');
+  seq.forEach(function(id,k){timers.push(setTimeout(function(){
+    var old=viewer.querySelector('.frame.on');var f=document.createElement('div');f.className='frame on kb'+(k%4);f.style.setProperty('--d',DUR+'ms');f.style.backgroundImage='url("'+byId[id].src+'")';
+    viewer.insertBefore(f,document.getElementById('flash'));if(old)setTimeout(function(){old.remove()},60);
+    var fl=document.getElementById('flash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
+    document.getElementById('hudclip').textContent='Plano '+(slots[k]+1)+' · '+byId[id].label;
+  },k*DUR))});
+  timers.push(setTimeout(function(){playing=false;studio.classList.remove('playing');document.getElementById('end').classList.add('on')},total+200));
+  (function tick(){var t=Math.min(performance.now()-t0,total);document.getElementById('tc').textContent=tc(t);
+    var k=Math.min(Math.floor(t/DUR),seq.length-1),frac=(t-k*DUR)/DUR,s=track.querySelectorAll('.slot')[slots[k]];
+    if(s){var r=s.getBoundingClientRect(),tr=track.getBoundingClientRect();ph.style.left=(r.left-tr.left+r.width*frac)+'px'}
+    if(playing&&t<total)raf=requestAnimationFrame(tick)})();
+}
+document.getElementById('play').onclick=play;
+document.getElementById('again').onclick=play;
+document.getElementById('auto').onclick=function(){tl=SUG.slice();sel=null;render();play()};
+document.getElementById('clear').onclick=function(){tl=[null,null,null,null];sel=null;stop();[].forEach.call(viewer.querySelectorAll('.frame'),function(f){f.remove()});document.getElementById('idle').style.display='';document.getElementById('tc').textContent=tc(0);document.getElementById('hudclip').textContent='—';render()};
+render();
+})();
+</script>
+</body>
+</html>
