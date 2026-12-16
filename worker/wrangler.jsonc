@@ -8,5 +8,7 @@
   "preview_urls": false,
   // El destinatario (TO_EMAIL) se define como variable en el panel de Cloudflare, no aquí.
   "send_email": [{ "name": "MAILER" }],
+  // Límite de envíos del formulario: 3 por minuto por IP.
+  "ratelimits": [{ "name": "RL", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }],
   "keep_vars": true
 }

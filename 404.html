@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · Plano perdido | Plano Aberrante</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#111110">
+<link rel="preload" href="/fonts/anton.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#111110;color:#F2EFE8;font-family:Inter,system-ui,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+a{color:#F2EFE8}
+header{max-width:1240px;width:100%;margin:0 auto;padding:24px 32px}
+header img{display:block;width:170px;height:auto}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 24px 56px}
+.wrap{width:100%;max-width:880px;display:grid;gap:36px;justify-items:center;text-align:center}
+.frame{position:relative;width:min(100%,620px,max(320px,calc((100vh - 400px) * 16 / 9)));aspect-ratio:16/9;transform:rotate(-7deg);display:flex;align-items:center;justify-content:center}
+.c{position:absolute;width:46px;height:46px;border:0 solid #F2EFE8}
+.c.tl{top:0;left:0;border-top-width:3px;border-left-width:3px}
+.c.tr{top:0;right:0;border-top-width:3px;border-right-width:3px}
+.c.bl{bottom:0;left:0;border-bottom-width:3px;border-left-width:3px}
+.c.br{bottom:0;right:0;border-bottom-width:3px;border-right-width:3px}
+.hud{position:absolute;font:500 clamp(11px,1.6vw,14px)/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:#A8A49B}
+.hud.tl{top:18px;left:62px;display:flex;align-items:center;gap:8px;color:#F2EFE8}
+.hud.tr{top:18px;right:62px}
+.hud.bl{bottom:18px;left:62px}
+.hud.br{bottom:18px;right:62px}
+.rec{width:10px;height:10px;border-radius:50%;background:#FF5A1F;animation:blink 1.2s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.horizon{position:absolute;left:12%;right:12%;top:50%;height:0;border-top:1.5px dashed rgba(242,239,232,.28);transform:rotate(7deg)}
+.big{position:relative;font-family:Anton,Impact,sans-serif;font-size:clamp(100px,min(24vw,30vh),210px);line-height:.9;letter-spacing:.01em;color:transparent;-webkit-text-stroke:2px #F2EFE8}
+.big b{font-weight:400;color:#FF5A1F;-webkit-text-stroke:0;display:inline-block;transform:rotate(9deg) translateY(-4%)}
+h1{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,7vw,72px);line-height:1;text-transform:uppercase}
+p{margin:14px auto 0;max-width:560px;font-size:18px;line-height:1.6;color:#CFCBC2}
+.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid #F2EFE8}
+.btn.pri{background:#FF5A1F;border-color:#FF5A1F;color:#111110}
+.btn:hover{background:#F2EFE8;border-color:#F2EFE8;color:#111110}
+.btn:focus-visible{outline:3px solid #FF5A1F;outline-offset:3px}
+footer{padding:20px 32px 32px;text-align:center;font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:#8C887F}
+@media (max-width:560px){.c{width:28px;height:28px}.hud.tl,.hud.bl{left:36px}.hud.tr,.hud.br{right:36px}.hud.tl,.hud.tr{top:12px}.hud.bl,.hud.br{bottom:12px}.frame{transform:rotate(-5deg)}.horizon{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.rec{animation:none}}
+</style>
+</head>
+<body>
+<header><a id="home-logo" href="/" aria-label="Plano Aberrante"><img src="/logo.svg" alt="Plano Aberrante" width="170" height="40"></a></header>
+<main>
+<div class="wrap">
+<div class="frame" aria-hidden="true">
+<span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+<span class="hud tl"><span class="rec"></span>REC</span>
+<span class="hud tr" id="sig">SIN SEÑAL</span>
+<span class="hud bl">TC 00:04:04:00</span>
+<span class="hud br">F/4.04 · 1/404</span>
+<span class="horizon"></span>
+<div class="big">4<b>0</b>4</div>
+</div>
+<div>
+<h1 id="t">Plano perdido</h1>
+<p id="p">Este plano no ha llegado al montaje final. Puede que el enlace esté torcido (más de lo habitual por aquí) o que la página ya no exista.</p>
+</div>
+<nav class="btns" aria-label="404">
+<a class="btn pri" id="b-home" href="/">Volver al inicio</a>
+<a class="btn" id="b-work" href="/#trabajos">Ver trabajos</a>
+<a class="btn" id="b-contact" href="/#contacto">Escríbeme</a>
+</nav>
+</div>
+</main>
+<footer>[planoaberrante.com]</footer>
+<script>
+(function(){var T={"es": {"title": "Plano perdido", "p": "Este plano no ha llegado al montaje final. Puede que el enlace esté torcido (más de lo habitual por aquí) o que la página ya no exista.", "home": "Volver al inicio", "work": "Ver trabajos", "contact": "Escríbeme", "sig": "SIN SEÑAL", "path": "/"}, "en": {"title": "Lost shot", "p": "This shot never made the final cut. The link might be crooked (even more than usual around here), or the page no longer exists.", "home": "Back to home", "work": "See my work", "contact": "Get in touch", "sig": "NO SIGNAL", "path": "/en/"}, "fr": {"title": "Plan perdu", "p": "Ce plan n’a jamais passé le montage final. Le lien est peut-être de travers (encore plus que d’habitude ici), ou la page n’existe plus.", "home": "Retour à l’accueil", "work": "Voir les projets", "contact": "M’écrire", "sig": "PAS DE SIGNAL", "path": "/fr/"}, "it": {"title": "Inquadratura persa", "p": "Questa inquadratura non è arrivata al montaggio finale. Forse il link è storto (più del solito, da queste parti) o la pagina non esiste più.", "home": "Torna alla home", "work": "Vedi i lavori", "contact": "Scrivimi", "sig": "NESSUN SEGNALE", "path": "/it/"}, "va": {"title": "Pla perdut", "p": "Aquest pla no ha arribat al muntatge final. Potser l’enllaç està tort (més del que és habitual per ací) o la pàgina ja no existix.", "home": "Tornar a l’inici", "work": "Veure treballs", "contact": "Escriu-me", "sig": "SENSE SENYAL", "path": "/va/"}, "gl": {"title": "Plano perdido", "p": "Este plano non chegou á montaxe final. Quizais a ligazón estea torta (máis do habitual por aquí) ou a páxina xa non exista.", "home": "Volver ao inicio", "work": "Ver traballos", "contact": "Escríbeme", "sig": "SEN SINAL", "path": "/gl/"}, "eu": {"title": "Plano galdua", "p": "Plano hau ez da azken muntaketara iritsi. Agian esteka okertuta dago (hemen ohi baino gehiago) edo orria jada ez da existitzen.", "home": "Hasierara itzuli", "work": "Lanak ikusi", "contact": "Idatzi iezadazu", "sig": "SEINALERIK EZ", "path": "/eu/"}};
+var m=location.pathname.match(/^\/(en|fr|it|va|gl|eu)(\/|$)/),l=m?m[1]:null;
+if(!l){var n=(navigator.language||'es').toLowerCase();l=n.indexOf('ca')===0?'va':n.slice(0,2);}
+var t=T[l];if(!t||l==='es')return;
+document.documentElement.lang=l==='va'?'ca-ES-valencia':l;
+document.title='404 · '+t.title+' | Plano Aberrante';
+function s(id,v){document.getElementById(id).textContent=v}
+s('t',t.title);s('p',t.p);s('sig',t.sig);s('b-home',t.home);s('b-work',t.work);s('b-contact',t.contact);
+document.getElementById('home-logo').href=t.path;document.getElementById('b-home').href=t.path;
+document.getElementById('b-work').href=t.path+'#trabajos';document.getElementById('b-contact').href=t.path+'#contacto';
+})();
+</script>
+</body>
+</html>
