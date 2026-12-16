@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expedición · Plano Aberrante</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d0f14">
+<link rel="preload" href="/fonts/anton.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0d0f14;color:#F2EFE8;font-family:Inter,system-ui,sans-serif}
+a{color:#F2EFE8}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+/* Cielo y montañas fijos */
+.sky{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,var(--s1,#0b0d13) 0%,var(--s2,#151a26) 55%,var(--s3,#2a2433) 100%)}
+.stars{position:fixed;inset:0;z-index:0;opacity:var(--st,1);background-image:radial-gradient(1px 1px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 28% 42%,#fff7,transparent),radial-gradient(1.5px 1.5px at 44% 12%,#fffa,transparent),radial-gradient(1px 1px at 63% 30%,#fff8,transparent),radial-gradient(1px 1px at 78% 8%,#fff9,transparent),radial-gradient(1.5px 1.5px at 88% 36%,#fff8,transparent),radial-gradient(1px 1px at 6% 52%,#fff6,transparent),radial-gradient(1px 1px at 52% 58%,#fff5,transparent),radial-gradient(1px 1px at 36% 24%,#fff7,transparent),radial-gradient(1px 1px at 70% 50%,#fff6,transparent)}
+.sun{position:fixed;z-index:0;left:50%;width:46vmin;height:46vmin;margin-left:-23vmin;border-radius:50%;background:radial-gradient(circle,#FFB36B 0%,#FF5A1F 35%,rgba(255,90,31,0) 70%);bottom:calc(-30vmin + var(--sun,0) * 52vmin);opacity:var(--so,0)}
+.ridge{position:fixed;left:-5%;width:110%;z-index:1;pointer-events:none;will-change:transform}
+.ridge svg{display:block;width:100%;height:auto}
+.r3{bottom:0}.r2{bottom:0}.r1{bottom:0}
+/* Contenido */
+main{position:relative;z-index:2}
+.camp{min-height:100vh;display:flex;align-items:center;padding:12vh 150px 12vh 7vw}
+.card{max-width:780px;background:rgba(13,15,20,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid #ffffff14;padding:36px 38px;position:relative}
+.card::before{content:attr(data-alt);position:absolute;top:-13px;left:24px;background:#FF5A1F;color:#111110;font:700 11px "JetBrains Mono",monospace;letter-spacing:.1em;padding:5px 9px}
+.k{font-size:12px;color:#A8A49B;margin:0 0 12px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0 0 16px;line-height:.95}
+h1{font-size:clamp(46px,7.4vw,104px)}h1 span{display:inline-block;transform:rotate(-3deg);color:#FF5A1F}
+h2{font-size:clamp(36px,5vw,64px)}
+p{line-height:1.65;color:#CFCBC2}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:1.5px solid #F2EFE8;background:transparent;color:#F2EFE8;font:700 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.pri{background:#FF5A1F;border-color:#FF5A1F;color:#111110}
+.btn:hover{background:#F2EFE8;border-color:#F2EFE8;color:#111110}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.reel{position:relative;aspect-ratio:16/9;background:#000;margin-top:24px}
+.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reel button{position:absolute;inset:0;border:0;background:#000 center/cover;cursor:pointer}
+.reel button b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:#FF5A1F;display:flex;align-items:center;justify-content:center;font-size:24px;color:#111110}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.work{text-decoration:none;display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.work:hover,.work:focus-visible{transform:translate(-3px,-4px) rotate(-1.2deg);box-shadow:10px 10px 0 #FF5A1F;outline:none}
+.work .th{aspect-ratio:16/9;background:#23211E center/cover}
+.work b{display:block;font-size:14px;line-height:1.3;margin:8px 0 2px}
+.work small{font-size:10px;color:#FF5A1F}
+.gear{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.gear li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.gear svg{width:40px;height:40px}
+.gear b{display:block;font-size:18px;margin-bottom:2px}
+.gear p{margin:0;font-size:15px}
+.yago{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}
+.yago .ph{aspect-ratio:4/5;background:#23211E center/cover;transform:rotate(-1.5deg);box-shadow:10px 10px 0 #FF5A1F}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+label span{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#A8A49B;margin-bottom:4px}
+input,textarea,select{width:100%;background:rgba(0,0,0,.3);border:0;border-bottom:1.5px solid #4A4741;color:#F2EFE8;font:inherit;font-size:16px;padding:10px 4px;border-radius:0}
+select{appearance:none;-webkit-appearance:none}select option{background:#111110}
+input:focus,textarea:focus,select:focus{outline:none;border-bottom-color:#FF5A1F}
+.full{grid-column:1/-1}.hp{position:absolute;left:-9999px}
+#lab-status{font-size:14px;color:#A8A49B;margin:0;align-self:center}
+.flag{position:absolute;right:28px;top:-58px;width:60px;height:70px}
+.flag path.f{transform-origin:6px 8px;animation:wave 2.2s ease-in-out infinite}
+@keyframes wave{50%{transform:skewY(-6deg) scaleX(.92)}}
+/* Altímetro */
+.alt{position:fixed;z-index:3;right:28px;top:50%;transform:translateY(-50%);display:flex;gap:14px;align-items:stretch;height:min(70vh,560px)}
+.alt .read{display:flex;flex-direction:column;justify-content:space-between;text-align:right}
+.alt .num{font:700 26px "JetBrains Mono",monospace;letter-spacing:.02em}
+.alt .num small{font-size:12px;color:#A8A49B;margin-left:3px}
+.alt .lbl{font-size:10px;color:#A8A49B}
+.route{position:relative;width:20px}
+.route::before{content:"";position:absolute;left:9px;top:0;bottom:0;border-left:2px dashed #ffffff40}
+.route .done{position:absolute;left:9px;bottom:0;width:2px;background:#FF5A1F;height:calc(var(--p,0)*100%)}
+.cmark{position:absolute;left:3px;width:14px;height:14px;border-radius:50%;background:#0d0f14;border:2px solid #ffffff80;cursor:pointer;padding:0;transform:translateY(50%)}
+.cmark.reached{border-color:#FF5A1F;background:#FF5A1F}
+.cmark span{position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;font:500 10px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#A8A49B;opacity:0;transition:opacity .2s;pointer-events:none}
+.cmark:hover span,.cmark:focus-visible span{opacity:1}
+.climber{position:absolute;left:-4px;width:28px;height:28px;transform:translateY(50%);bottom:calc(var(--p,0)*100%);transition:bottom .15s linear}
+.top{position:fixed;z-index:3;left:24px;top:20px;display:flex;align-items:center;gap:18px}
+.top img{width:150px;height:auto;display:block}
+.top a.mono{font-size:10px;color:#A8A49B}
+.hint{position:fixed;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;color:#CFCBC2;opacity:var(--hint,1);transition:opacity .4s}
+@media (max-width:760px){
+ .camp{padding:16vh 20px 10vh}.card{padding:28px 20px}
+ .alt{top:auto;bottom:0;left:0;right:0;transform:none;height:auto;background:rgba(13,15,20,.85);backdrop-filter:blur(6px);padding:10px 14px;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:12px}
+ .alt .read{flex-direction:row;gap:12px;align-items:baseline;text-align:left}.alt .num{font-size:20px}
+ .route{width:auto;flex:1;height:20px}.route::before{left:0;right:0;top:9px;bottom:auto;border-left:0;border-top:2px dashed #ffffff40}
+ .route .done{left:0;top:9px;bottom:auto;height:2px;width:calc(var(--p,0)*100%)}
+ .cmark{top:3px;transform:translateX(-50%)}.cmark span{display:none}
+ .climber{bottom:auto;top:-4px;left:calc(var(--p,0)*100%);transform:translateX(-50%)}
+ .yago{grid-template-columns:1fr}.yago .ph{max-width:200px}
+ form{grid-template-columns:1fr}.top img{width:120px}.hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flag path.f{animation:none}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div><div class="stars"></div><div class="sun"></div>
+<div class="ridge r3" id="r3"><svg viewBox="0 0 1600 420" preserveAspectRatio="none"><path fill="#1d2230" d="M0 420V250l90-40 80 30 110-90 70 40 120-120 90 70 80-30 140 110 100-60 90 40 130-140 100 80 90-30 120 90 80-40 110 70v190z"/></svg></div>
+<div class="ridge r2" id="r2"><svg viewBox="0 0 1600 360" preserveAspectRatio="none"><path fill="#161a24" d="M0 360V230l120-60 70 30 150-120 60 50 90-40 160 120 110-70 80 30 170-150 90 90 120-50 100 70 130-60 150 100v190z"/></svg></div>
+<div class="ridge r1" id="r1"><svg viewBox="0 0 1600 300" preserveAspectRatio="none"><path fill="#0f1218" d="M0 300V200l140-50 120 40 160-110 70 40 110-30 190 100 130-80 120 50 180-90 110 60 150-30 120 60v140z"/><path fill="#FF5A1F" d="M950 120l6-22 4 18z" opacity=".9"/></svg></div>
+
+<header class="top"><a href="/" aria-label="Plano Aberrante · Inicio"><img src="/logo.svg" alt="Plano Aberrante" width="150" height="35"></a><a class="mono" href="/">Versión clásica</a></header>
+
+<nav class="alt" aria-label="Altímetro">
+ <div class="read"><span class="lbl mono">Subida al Aitana</span><span class="num" id="num">600<small>m</small></span><span class="lbl mono" id="campname">Campo base</span></div>
+ <div class="route" id="route"><div class="done"></div>
+  <svg class="climber" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#FF5A1F"/><path d="M14 6a2.2 2.2 0 110 4.4A2.2 2.2 0 0114 6zm-2.6 5.6h4.2l2.4 4.6-1.6.8-1.6-2.8v2.6l2.2 5.2-1.8.8-2.4-5-1.4 5H9.6l1.8-6.8v-2.2l-1.4 1.8-1.6-1.2z" fill="#111110"/></svg>
+ </div>
+</nav>
+<div class="hint mono" id="hint">Haz scroll para subir ↓</div>
+
+<main id="main">
+ <section class="camp" id="base" data-alt="600" data-name="Campo base">
+  <div class="card" data-alt="Campo base · 600 m">
+   <p class="k mono">Editor de vídeo y videógrafo en Alicante · Cámara · Dron</p>
+   <h1>Historias que no caben en un <span>plano recto</span></h1>
+   <p>Esta es la ruta de Plano Aberrante. Sube conmigo: en cada campamento hay una parte de mi trabajo, y en la cima, la forma de hablar conmigo.</p>
+   <div class="reel" id="reel"><button type="button" aria-label="Reproducir el reel (se cargará Vimeo)" style="background-image:url('/thumbs/camino.webp')"><b>▶</b></button></div>
+  </div>
+ </section>
+
+ <section class="camp" id="c1" data-alt="850" data-name="Campamento I">
+  <div class="card" data-alt="Campamento I · 850 m">
+   <p class="k mono">Lo que llevo en la mochila</p>
+   <h2>Trabajos</h2>
+   <div class="works" id="works"></div>
+  </div>
+ </section>
+
+ <section class="camp" id="c2" data-alt="1100" data-name="Campamento II">
+  <div class="card" data-alt="Campamento II · 1.100 m">
+   <p class="k mono">El material para la ruta</p>
+   <h2>Qué hago</h2>
+   <ul class="gear">
+    <li><svg viewBox="0 0 40 40"><rect x="3" y="9" width="34" height="22" rx="3" fill="none" stroke="#FF5A1F" stroke-width="2.5"/><path d="M9 31v-4m6 4v-4m6 4v-4m6 4v-4m6 4v-4" stroke="#FF5A1F" stroke-width="2"/></svg><div><b>Edición en remoto</b><p>Montajes completos, versiones cortas, corrección de color, rótulos y motion, con DaVinci Resolve, Premiere Pro y After Effects.</p></div></li>
+    <li><svg viewBox="0 0 40 40"><rect x="4" y="12" width="24" height="18" rx="3" fill="none" stroke="#FF5A1F" stroke-width="2.5"/><path d="M28 17l8-4v14l-8-4z" fill="none" stroke="#FF5A1F" stroke-width="2.5" stroke-linejoin="round"/></svg><div><b>Rodaje y dron</b><p>Cámara, dron o editor en rodaje. Me muevo con soltura en montaña, roca y nieve: senderismo y escalada son mi terreno.</p></div></li>
+    <li><svg viewBox="0 0 40 40"><rect x="12" y="3" width="16" height="34" rx="3" fill="none" stroke="#FF5A1F" stroke-width="2.5"/><path d="M18 31h4" stroke="#FF5A1F" stroke-width="2.5"/></svg><div><b>Contenido para redes</b><p>Tráileres, aftermovies, reels y clips verticales para festivales, marcas outdoor, agencias y creadores.</p></div></li>
+    <li><svg viewBox="0 0 40 40"><rect x="4" y="11" width="32" height="22" rx="3" fill="none" stroke="#FF5A1F" stroke-width="2.5"/><circle cx="20" cy="22" r="6" fill="none" stroke="#FF5A1F" stroke-width="2.5"/><path d="M14 11l3-5h6l3 5" fill="none" stroke="#FF5A1F" stroke-width="2.5"/></svg><div><b>Fotografía</b><p>Vídeo y foto en el mismo encargo: eventos, sesiones para marcas o las fotos de tu negocio.</p></div></li>
+   </ul>
+  </div>
+ </section>
+
+ <section class="camp" id="c3" data-alt="1350" data-name="Campamento III">
+  <div class="card" data-alt="Campamento III · 1.350 m">
+   <div class="yago">
+    <div class="ph" style="background-image:url('/yago-800.webp')" role="img" aria-label="Yago Ríos, editor de vídeo, en la montaña"></div>
+    <div><p class="k mono">Quién te guía</p><h2>Hola, soy Yago</h2>
+    <p>Edito vídeo desde 2019. Fui varios años editor principal de 8choPlay y trabajo con Control 3D. Me obsesionan el ritmo de un corte y el color de un plano.</p>
+    <p>Vivo en Alicante, con sus sierras a un paso, y mi tiempo libre se va a la montaña. Creo que eso se nota cuando cuento historias de gente que se mueve al aire libre.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="camp" id="cima" data-alt="1558" data-name="Cima">
+  <div class="card" data-alt="Cima · 1.558 m">
+   <svg class="flag" viewBox="0 0 60 70" aria-hidden="true"><path d="M6 6v62" stroke="#F2EFE8" stroke-width="3"/><path class="f" d="M7 8h40l-9 10 9 10H7z" fill="#FF5A1F"/></svg>
+   <p class="k mono">Has llegado arriba</p>
+   <h2>Hablemos</h2>
+   <form id="lab-form" novalidate>
+    <label><span>Nombre</span><input name="name" autocomplete="name" required></label>
+    <label><span>Correo</span><input name="email" type="email" autocomplete="email" required></label>
+    <label class="full"><span>Presupuesto (opcional)</span><select name="budget"><option value="">Elige una opción</option><option value="lt500">Menos de 500 €</option><option value="500-1500">500 – 1.500 €</option><option value="1500-3000">1.500 – 3.000 €</option><option value="3000-6000">3.000 – 6.000 €</option><option value="gt6000">Más de 6.000 €</option><option value="unknown">Aún no lo sé</option></select></label>
+    <label class="full"><span>Mensaje</span><textarea name="message" rows="4" required></textarea></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn pri" type="submit">Enviar desde la cima</button><p id="lab-status" aria-live="polite"></p>
+   </form>
+   <p class="mono" style="font-size:12px;margin-top:20px">yago@planoaberrante.com · +34 644 613 494</p>
+  </div>
+ </section>
+</main>
+
+<script>
+(function(){
+var W=[
+ ['https://www.instagram.com/p/DBvzaz7MxdV/','/thumbs/fia.webp','FIA Motorsport Games','Cámara · edición · motor'],
+ ['https://www.youtube.com/watch?v=1vr6HKrEsIU','https://i.ytimg.com/vi/1vr6HKrEsIU/maxresdefault.jpg','«René» — Diana Wondy','Cámara · edición · color'],
+ ['https://www.youtube.com/watch?v=ibkmJLIk-AY','https://i.ytimg.com/vi/ibkmJLIk-AY/sddefault.jpg','8choPlay × Ubisoft','Edición · color'],
+ ['https://www.youtube.com/watch?v=qiYNsbXgvXQ','https://i.ytimg.com/vi/qiYNsbXgvXQ/maxresdefault.jpg','Control 3D','Edición · animación'],
+ ['https://www.instagram.com/reel/DDUgPPuMZnE/','/thumbs/camino.webp','«El Camino» — FERDY Estudio','Dron · color · moda'],
+ ['https://www.instagram.com/p/DABz51SsKb-/','/thumbs/noche.webp','«La Noche»','Cámara · edición']];
+var box=document.getElementById('works');
+W.forEach(function(w){var a=document.createElement('a');a.className='work';a.href=w[0];a.target='_blank';a.rel='noopener';a.innerHTML='<div class="th" style="background-image:url(\''+w[1]+'\')"></div><b></b><small class="mono"></small>';a.querySelector('b').textContent=w[2];a.querySelector('small').textContent=w[3];box.appendChild(a)});
+
+var camps=[].slice.call(document.querySelectorAll('.camp')),route=document.getElementById('route'),root=document.documentElement;
+var ALT0=600,ALT1=1558;
+camps.forEach(function(c,i){var b=document.createElement('button');b.className='cmark';b.type='button';var f=(+c.dataset.alt-ALT0)/(ALT1-ALT0);
+ if(matchMedia('(max-width:760px)').matches)b.style.left=(f*100)+'%';else b.style.bottom=(f*100)+'%';
+ b.innerHTML='<span></span>';b.querySelector('span').textContent=c.dataset.name+' · '+(+c.dataset.alt).toLocaleString('es-ES')+' m';b.setAttribute('aria-label','Ir a '+c.dataset.name);
+ b.onclick=function(){c.scrollIntoView({behavior:'smooth'})};route.appendChild(b);c._m=b});
+function mix(a,b,t){var x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16);function ch(s){return Math.round(((x>>s)&255)*(1-t)+((y>>s)&255)*t)}return 'rgb('+ch(16)+','+ch(8)+','+ch(0)+')'}
+var r1=document.getElementById('r1'),r2=document.getElementById('r2'),r3=document.getElementById('r3'),num=document.getElementById('num'),cn=document.getElementById('campname');
+function upd(){var max=root.scrollHeight-innerHeight,p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+ /* altitud: interpola entre campamentos según qué sección está a media pantalla */
+ var mid=scrollY+innerHeight*.5,cs=camps.map(function(c){return c.offsetTop+c.offsetHeight/2}),alt=+camps[0].dataset.alt,name=camps[0].dataset.name;
+ if(mid>=cs[cs.length-1]){alt=+camps[cs.length-1].dataset.alt;name=camps[cs.length-1].dataset.name}
+ else for(var i=0;i<cs.length-1;i++){if(mid>=cs[i]&&mid<cs[i+1]){var t=(mid-cs[i])/(cs[i+1]-cs[i]);alt=+camps[i].dataset.alt+t*(camps[i+1].dataset.alt-camps[i].dataset.alt);name=t<.5?camps[i].dataset.name:camps[i+1].dataset.name;break}}
+ alt=Math.max(ALT0,Math.min(ALT1,alt));var q=(alt-ALT0)/(ALT1-ALT0);
+ root.style.setProperty('--p',q);num.firstChild.nodeValue=Math.round(alt).toLocaleString('es-ES');cn.textContent=name;
+ camps.forEach(function(c){c._m.classList.toggle('reached',+c.dataset.alt<=alt+1)});
+ /* cielo: noche → amanecer en la cima */
+ root.style.setProperty('--s1',mix('#0b0d13','#3b2a3a',q));root.style.setProperty('--s2',mix('#151a26','#a4513a',q));root.style.setProperty('--s3',mix('#2a2433','#ffb36b',q));
+ root.style.setProperty('--st',String(1-q*1.1));root.style.setProperty('--sun',String(q));root.style.setProperty('--so',String(Math.max(0,(q-.35)/.65)));
+ root.style.setProperty('--hint',String(scrollY>40?0:1));
+ /* parallax: al subir, las montañas quedan por debajo */
+ r1.style.transform='translateY('+(q*42)+'vh)';r2.style.transform='translateY('+(q*28)+'vh)';r3.style.transform='translateY('+(q*16)+'vh)';
+}
+addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
+document.querySelector('#reel button').onclick=function(){document.getElementById('reel').innerHTML='<iframe src="https://player.vimeo.com/video/1239454859?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Reel de Plano Aberrante"></iframe>'};
+})();
+</script>
+<script src="/lab/contacto.js" defer></script>
+</body>
+</html>

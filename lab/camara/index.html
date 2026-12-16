@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visor · Plano Aberrante</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b0b0a">
+<link rel="preload" href="/fonts/anton.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0b0a;color:#F2EFE8;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+a{color:#F2EFE8}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.cam{position:fixed;inset:0;display:grid;grid-template-columns:1fr 120px;gap:0}
+.vf{position:relative;margin:18px 0 18px 18px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#1a1917 0%,#0e0e0d 70%);border:1px solid #2a2825}
+.vf::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;background:
+ linear-gradient(#ffffff08 1px,transparent 1px) 0 0/100% 33.33%,
+ linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/33.33% 100%}
+.vf::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:7;box-shadow:inset 0 0 120px rgba(0,0,0,.65)}
+.hud{position:absolute;z-index:8;font-size:12px;color:#F2EFE8;text-shadow:0 1px 3px #000;display:flex;gap:16px;align-items:center}
+.hud.t{top:16px;left:20px;right:20px;justify-content:space-between}
+.hud.b{bottom:14px;left:20px;right:20px;justify-content:space-between}
+.rec{display:inline-flex;align-items:center;gap:8px}
+.rec i{width:10px;height:10px;border-radius:50%;background:#FF5A1F;animation:blink 1.2s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.bat{display:inline-block;width:26px;height:12px;border:1.5px solid #F2EFE8;border-radius:2px;position:relative}
+.bat::before{content:"";position:absolute;inset:2px;right:6px;background:#F2EFE8}
+.bat::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;background:#F2EFE8}
+.meter{display:flex;gap:3px;align-items:center}
+.meter span{width:2px;height:8px;background:#6E6A63}.meter span.c{height:12px;background:#F2EFE8}.meter span.on{background:#FF5A1F}
+.brk{position:absolute;width:34px;height:34px;border:0 solid #F2EFE8;z-index:8;opacity:.8;transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.brk.a{top:56px;left:46px;border-top-width:2px;border-left-width:2px}.brk.b{top:56px;right:46px;border-top-width:2px;border-right-width:2px}
+.brk.c{bottom:52px;left:46px;border-bottom-width:2px;border-left-width:2px}.brk.d{bottom:52px;right:46px;border-bottom-width:2px;border-right-width:2px}
+.vf.rack .brk.a{top:72px;left:64px}.vf.rack .brk.b{top:72px;right:64px}.vf.rack .brk.c{bottom:68px;left:64px}.vf.rack .brk.d{bottom:68px;right:64px}
+.modename{position:absolute;z-index:8;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-2deg);font-family:Anton,Impact,sans-serif;font-size:clamp(40px,7vw,96px);text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .25s}
+.vf.rack .modename{opacity:.95}
+.scene{position:absolute;inset:0;padding:64px 72px 56px;overflow:auto;opacity:0;visibility:hidden;filter:blur(10px);transform:scale(1.03);transition:opacity .45s,filter .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s;z-index:5;scrollbar-width:thin}
+.scene.on{opacity:1;visibility:visible;filter:none;transform:none;transition:opacity .45s .15s,filter .6s .15s cubic-bezier(.2,.8,.2,1),transform .6s .15s cubic-bezier(.2,.8,.2,1)}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0;line-height:.95}
+h1{font-size:clamp(36px,4.6vw,72px)}
+.intro{display:grid;gap:28px}
+@media (min-width:1000px){.intro{grid-template-columns:1fr 1.1fr;align-items:center;min-height:100%}}h1 span{display:inline-block;transform:rotate(-3deg);color:#FF5A1F}
+h2{font-size:clamp(34px,4.6vw,60px);margin-bottom:18px}
+.k{font-size:12px;color:#A8A49B;margin:0 0 14px}
+p{line-height:1.6;color:#CFCBC2;max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:1.5px solid #F2EFE8;background:transparent;color:#F2EFE8;font:700 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.pri{background:#FF5A1F;border-color:#FF5A1F;color:#111110}
+.btn:hover{background:#F2EFE8;border-color:#F2EFE8;color:#111110}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+/* Reel */
+.reel{position:relative;max-width:920px;aspect-ratio:16/9;background:#000;margin-top:8px}
+.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reel button{position:absolute;inset:0;border:0;background:#000 center/cover;cursor:pointer;color:#F2EFE8}
+.reel button b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#FF5A1F;display:flex;align-items:center;justify-content:center;font-size:26px;color:#111110}
+/* Tarjeta SD */
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;max-width:1100px}
+.file{display:block;text-decoration:none;background:#151413;border:1px solid #2E2C29;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.file:hover,.file:focus-visible{transform:translate(-3px,-4px) rotate(-1.2deg);box-shadow:10px 10px 0 #FF5A1F;outline:none}
+.file .th{aspect-ratio:16/9;background:#23211E center/cover;position:relative}
+.file .th::after{content:attr(data-len);position:absolute;right:8px;bottom:6px;font:500 11px "JetBrains Mono",monospace;background:#000a;padding:2px 5px}
+.file .meta{padding:10px 12px 12px}
+.file .fn{font-size:11px;color:#FF5A1F}
+.file .tt{font-weight:700;font-size:15px;margin-top:4px;line-height:1.3}
+.file .tg{font-size:10px;color:#A8A49B;margin-top:6px}
+/* Perfiles */
+.profiles{display:grid;gap:12px;max-width:820px}
+.prof{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:start;padding:16px 18px;background:#151413;border-left:3px solid #FF5A1F}
+.prof .id{font-size:12px;color:#FF5A1F}
+.prof b{display:block;font-size:19px;margin-bottom:4px}
+.prof p{margin:0;font-size:15px}
+/* Yago */
+.yago{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:36px;align-items:start;max-width:1000px}
+.yago .ph{position:relative;aspect-ratio:4/5;background:#23211E center/cover;transform:rotate(-1.2deg);box-shadow:12px 12px 0 #FF5A1F}
+.yago .ph::after{content:"AF · OJO";position:absolute;top:10px;left:10px;font:500 10px "JetBrains Mono",monospace;color:#F2EFE8;border:1.5px solid #FF5A1F;padding:3px 6px}
+/* Formulario */
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;max-width:760px}
+label{display:block}
+label span{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#A8A49B;margin-bottom:4px}
+input,textarea,select{width:100%;background:#151413;border:0;border-bottom:1.5px solid #4A4741;color:#F2EFE8;font:inherit;font-size:16px;padding:10px 4px;border-radius:0}
+select{appearance:none;-webkit-appearance:none}
+input:focus,textarea:focus,select:focus{outline:none;border-bottom-color:#FF5A1F}
+.full{grid-column:1/-1}
+#lab-status{font-size:14px;color:#A8A49B;margin:0;align-self:center}
+.hp{position:absolute;left:-9999px}
+/* Dial */
+.side{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:18px 0}
+.dialwrap{position:relative;width:96px;height:96px}
+.dial{width:96px;height:96px;border-radius:50%;background:repeating-conic-gradient(#2b2926 0 4deg,#1c1b19 4deg 8deg);border:2px solid #3a3834;box-shadow:inset 0 0 0 10px #161513,0 6px 14px #0008;transition:transform .55s cubic-bezier(.2,.8,.2,1);cursor:grab;touch-action:none}
+.dial::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:16px;margin-left:-2px;background:#FF5A1F;border-radius:2px}
+.dialwrap::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-5px;border:5px solid transparent;border-left:8px solid #FF5A1F}
+.modes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;align-items:stretch;width:100px}
+.modes button{width:100%;background:none;border:0;color:#8C887F;font:500 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:7px 4px;cursor:pointer;text-align:center;border-left:2px solid transparent}
+.modes button[aria-current=true]{color:#F2EFE8;border-left-color:#FF5A1F}
+.modes button:hover{color:#F2EFE8}
+.classic{font-size:10px;color:#8C887F;text-align:center}
+.help{position:absolute;z-index:9;left:50%;bottom:44px;transform:translateX(-50%);font-size:11px;color:#A8A49B;background:#000a;padding:6px 10px;transition:opacity .6s}
+@media (max-width:820px){
+ .cam{grid-template-columns:1fr;grid-template-rows:1fr auto}
+ .vf{margin:10px 10px 0}
+ .scene{padding:54px 22px 50px}
+ .side{flex-direction:row;padding:10px 12px;gap:12px;justify-content:space-between}
+ .dialwrap{width:64px;height:64px;flex:none}.dial{width:64px;height:64px}
+ .modes{flex-direction:row;width:auto;flex:1;overflow-x:auto;gap:2px}
+ .modes button{border-left:0;border-bottom:2px solid transparent;padding:8px 6px;white-space:nowrap}
+ .modes button[aria-current=true]{border-bottom-color:#FF5A1F}
+ .classic{display:none}
+ .yago{grid-template-columns:1fr}.yago .ph{max-width:260px}
+ form{grid-template-columns:1fr}
+ .prof{grid-template-columns:1fr;gap:6px}
+ .brk{display:none}
+}
+@media (prefers-reduced-motion:reduce){.scene,.dial{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="cam">
+ <div class="vf" id="vf">
+  <div class="hud t mono"><span class="rec"><i></i>REC <span id="tc">00:00:00:00</span></span><span>4K · 25P · ISO 800 · 1/50</span><span><span class="bat"></span></span></div>
+  <div class="hud b mono"><span id="slot">MODO · REEL</span><span class="meter" aria-hidden="true"><span></span><span></span><span></span><span class="on"></span><span class="c"></span><span></span><span></span><span></span><span></span></span><span>F/2.8</span></div>
+  <span class="brk a"></span><span class="brk b"></span><span class="brk c"></span><span class="brk d"></span>
+  <div class="modename" id="mn">Reel</div>
+  <div class="help mono" id="help">Gira el dial · rueda del ratón · flechas</div>
+
+  <section class="scene on" data-mode="reel" aria-label="Reel"><div class="intro"><div>
+   <p class="k mono">Editor de vídeo y videógrafo en Alicante · Cámara · Dron</p>
+   <h1>Historias que no caben en un <span>plano recto</span></h1>
+   <div class="row"><button class="btn pri" type="button" data-go="trabajos">Ver la tarjeta SD</button><button class="btn" type="button" data-go="contacto">Grabar un mensaje</button></div></div>
+   <div class="reel" id="reel"><button type="button" aria-label="Reproducir el reel (se cargará Vimeo)" style="background-image:url('/thumbs/camino.webp')"><b>▶</b></button></div>
+  </div></section>
+
+  <section class="scene" data-mode="trabajos" aria-label="Trabajos">
+   <p class="k mono">Tarjeta SD · 6 clips · 64 GB</p>
+   <h2>Trabajos</h2>
+   <div class="files" id="files"></div>
+  </section>
+
+  <section class="scene" data-mode="servicios" aria-label="Qué hago">
+   <p class="k mono">Perfiles de imagen</p>
+   <h2>Qué hago</h2>
+   <div class="profiles">
+    <div class="prof"><span class="id mono">PP1 · EDIT</span><div><b>Edición en remoto</b><p>Montajes completos, versiones cortas, corrección de color, rótulos y motion. Con DaVinci Resolve, Premiere Pro y After Effects.</p></div></div>
+    <div class="prof"><span class="id mono">PP2 · CAM</span><div><b>Rodaje y dron</b><p>Cámara, dron o editor en rodaje. Me muevo con soltura en montaña, roca y nieve: senderismo y escalada son mi terreno.</p></div></div>
+    <div class="prof"><span class="id mono">PP3 · SOCIAL</span><div><b>Contenido para redes</b><p>Tráileres, aftermovies, reels y clips verticales para festivales, marcas outdoor, agencias y creadores.</p></div></div>
+    <div class="prof"><span class="id mono">PP4 · FOTO</span><div><b>Fotografía</b><p>Vídeo y foto en el mismo encargo: eventos, sesiones para marcas o las fotos de tu negocio.</p></div></div>
+   </div>
+  </section>
+
+  <section class="scene" data-mode="yago" aria-label="Sobre mí">
+   <div class="yago">
+    <div class="ph" style="background-image:url('/yago-800.webp')" role="img" aria-label="Yago Ríos, editor de vídeo, en la montaña"></div>
+    <div><p class="k mono">Enfoque al ojo · Sujeto detectado</p><h2>Hola, soy Yago</h2>
+    <p>Edito vídeo desde 2019. Me obsesionan los detalles: el ritmo de un corte, el color de un plano, que todo quede bien acabado. Fui varios años editor principal de 8choPlay y trabajo con Control 3D.</p>
+    <p>Vivo en Alicante, con sus sierras a un paso. Mi tiempo libre se va a la montaña: senderismo y escalada, solo por el gusto de subir.</p>
+    <p>Plano Aberrante es mi forma de mirar: el plano torcido, la toma que no sale en el manual. Si tu historia no cabe en un plano recto, me apetece conocerla.</p></div>
+   </div>
+  </section>
+
+  <section class="scene" data-mode="contacto" aria-label="Contacto">
+   <p class="k mono">● Grabando mensaje</p>
+   <h2>Hablemos</h2>
+   <form id="lab-form" novalidate>
+    <label><span>Nombre</span><input name="name" autocomplete="name" required></label>
+    <label><span>Correo</span><input name="email" type="email" autocomplete="email" required></label>
+    <label class="full"><span>Presupuesto (opcional)</span><select name="budget"><option value="">Elige una opción</option><option value="lt500">Menos de 500 €</option><option value="500-1500">500 – 1.500 €</option><option value="1500-3000">1.500 – 3.000 €</option><option value="3000-6000">3.000 – 6.000 €</option><option value="gt6000">Más de 6.000 €</option><option value="unknown">Aún no lo sé</option></select></label>
+    <label class="full"><span>Mensaje</span><textarea name="message" rows="4" required></textarea></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn pri" type="submit">■ Detener y enviar</button><p id="lab-status" aria-live="polite"></p>
+   </form>
+   <p class="mono" style="font-size:12px;margin-top:22px">yago@planoaberrante.com · +34 644 613 494</p>
+  </section>
+ </div>
+
+ <div class="side">
+  <div class="dialwrap"><div class="dial" id="dial" role="slider" tabindex="0" aria-label="Dial de modo" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="Reel"></div></div>
+  <div class="modes" id="modes"></div>
+  <a class="classic mono" href="/">Versión clásica</a>
+ </div>
+</div>
+
+<script>
+(function(){
+var MODES=[['reel','Reel'],['trabajos','Trabajos'],['servicios','Qué hago'],['yago','Yago'],['contacto','Contacto']];
+var FILES=[
+ ['https://www.instagram.com/p/DBvzaz7MxdV/','/thumbs/fia.webp','FIA Motorsport Games — Circuit Ricardo Tormo','Cámara · edición · motor','00:45'],
+ ['https://www.youtube.com/watch?v=1vr6HKrEsIU','https://i.ytimg.com/vi/1vr6HKrEsIU/maxresdefault.jpg','«René» — Diana Wondy','Cámara · edición · color','03:12'],
+ ['https://www.youtube.com/watch?v=ibkmJLIk-AY','https://i.ytimg.com/vi/ibkmJLIk-AY/sddefault.jpg','«¡Mi entrenamiento vikingo!» — 8choPlay','Edición · color · Ubisoft','10:24'],
+ ['https://www.youtube.com/watch?v=qiYNsbXgvXQ','https://i.ytimg.com/vi/qiYNsbXgvXQ/maxresdefault.jpg','«Guía de materiales de impresión 3D» — Control 3D','Edición · color · animación','24:08'],
+ ['https://www.instagram.com/reel/DDUgPPuMZnE/','/thumbs/camino.webp','«El Camino» — FERDY Estudio','Dron · color · moda','00:30'],
+ ['https://www.instagram.com/p/DABz51SsKb-/','/thumbs/noche.webp','«La Noche» — pintura en proceso','Cámara · edición','01:00']];
+var files=document.getElementById('files');
+FILES.forEach(function(f,i){var a=document.createElement('a');a.className='file';a.href=f[0];a.target='_blank';a.rel='noopener';
+ a.innerHTML='<div class="th" data-len="'+f[4]+'" style="background-image:url(\''+f[1]+'\')"></div><div class="meta"><div class="fn mono">C'+String(i+1).padStart(4,'0')+'.MP4</div><div class="tt"></div><div class="tg mono"></div></div>';
+ a.querySelector('.tt').textContent=f[2];a.querySelector('.tg').textContent=f[3];files.appendChild(a)});
+var vf=document.getElementById('vf'),dial=document.getElementById('dial'),modes=document.getElementById('modes'),mn=document.getElementById('mn'),slot=document.getElementById('slot');
+MODES.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.textContent=m[1];b.onclick=function(){go(i)};modes.appendChild(b)});
+var cur=0,lock=false;
+function go(i){i=(i+MODES.length)%MODES.length;if(i===cur&&document.querySelector('.scene.on'))return paint();cur=i;
+ vf.classList.add('rack');mn.textContent=MODES[i][1];
+ [].forEach.call(document.querySelectorAll('.scene'),function(s){s.classList.toggle('on',s.dataset.mode===MODES[i][0])});
+ setTimeout(function(){vf.classList.remove('rack')},520);paint();hideHelp()}
+function paint(){dial.style.transform='rotate('+(cur*-72)+'deg)';dial.setAttribute('aria-valuenow',cur);dial.setAttribute('aria-valuetext',MODES[cur][1]);
+ [].forEach.call(modes.children,function(b,k){b.setAttribute('aria-current',k===cur)});slot.textContent='MODO · '+MODES[cur][1].toUpperCase();
+ if(history.replaceState)history.replaceState(null,'','#'+MODES[cur][0])}
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(MODES.findIndex(function(m){return m[0]===b.dataset.go}))}});
+/* rueda: solo cuando la escena no puede hacer scroll en esa dirección */
+vf.addEventListener('wheel',function(e){var s=document.querySelector('.scene.on');var atTop=s.scrollTop<=0,atBot=s.scrollTop+s.clientHeight>=s.scrollHeight-2;
+ if((e.deltaY>0&&!atBot)||(e.deltaY<0&&!atTop))return;e.preventDefault();if(lock||Math.abs(e.deltaY)<8)return;lock=true;go(cur+(e.deltaY>0?1:-1));setTimeout(function(){lock=false},800)},{passive:false});
+dial.addEventListener('wheel',function(e){e.preventDefault();if(lock)return;lock=true;go(cur+(e.deltaY>0?1:-1));setTimeout(function(){lock=false},600)},{passive:false});
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ if(e.key==='ArrowRight'||e.key==='ArrowDown'&&document.activeElement===dial){e.preventDefault();go(cur+1)}
+ else if(e.key==='ArrowLeft'||e.key==='ArrowUp'&&document.activeElement===dial){e.preventDefault();go(cur-1)}});
+/* arrastrar el dial */
+var dr=null;dial.addEventListener('pointerdown',function(e){var r=dial.getBoundingClientRect();dr={cx:r.left+r.width/2,cy:r.top+r.height/2,a:Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)};dial.setPointerCapture(e.pointerId)});
+dial.addEventListener('pointermove',function(e){if(!dr)return;var a=Math.atan2(e.clientY-dr.cy,e.clientX-dr.cx),d=(a-dr.a)*180/Math.PI;if(d>180)d-=360;if(d<-180)d+=360;if(Math.abs(d)>36){go(cur+(d<0?1:-1));dr.a=a}});
+dial.addEventListener('pointerup',function(){dr=null});
+/* deslizar en móvil */
+var sx=null;vf.addEventListener('touchstart',function(e){sx=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
+vf.addEventListener('touchend',function(e){if(!sx)return;var dx=e.changedTouches[0].clientX-sx[0],dy=e.changedTouches[0].clientY-sx[1];if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5&&!e.target.closest('form'))go(cur+(dx<0?1:-1));sx=null});
+function hideHelp(){var h=document.getElementById('help');if(h)h.style.opacity=0}
+/* código de tiempo */
+var t0=performance.now();setInterval(function(){var f=Math.floor((performance.now()-t0)/40),s=Math.floor(f/25),m=Math.floor(s/60);function p(n){return(n<10?'0':'')+n}document.getElementById('tc').textContent='00:'+p(m%60)+':'+p(s%60)+':'+p(f%25)},40);
+/* reel */
+document.querySelector('#reel button').onclick=function(){document.getElementById('reel').innerHTML='<iframe src="https://player.vimeo.com/video/1239454859?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Reel de Plano Aberrante"></iframe>'};
+var h=location.hash.slice(1),k=MODES.findIndex(function(m){return m[0]===h});go(k>=0?k:0);
+})();
+</script>
+<script src="/lab/contacto.js" defer></script>
+</body>
+</html>
