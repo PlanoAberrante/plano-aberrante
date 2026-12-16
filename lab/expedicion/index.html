@@ -24,14 +24,23 @@ a{color:#F2EFE8}
 .r3{bottom:0}.r2{bottom:0}.r1{bottom:0}
 /* Contenido */
 main{position:relative;z-index:2}
-.camp{min-height:100vh;display:flex;align-items:center;padding:12vh 150px 12vh 7vw}
-.card{max-width:780px;background:rgba(13,15,20,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid #ffffff14;padding:36px 38px;position:relative}
-.card::before{content:attr(data-alt);position:absolute;top:-13px;left:24px;background:#FF5A1F;color:#111110;font:700 11px "JetBrains Mono",monospace;letter-spacing:.1em;padding:5px 9px}
+.camp{min-height:100vh;display:flex;align-items:center;padding:16vh calc(max(28px,(100vw - 1120px)/2) + 110px) 16vh max(28px,(100vw - 1120px)/2)}
+.card{width:100%;position:relative}
+.sign{display:flex;align-items:center;gap:14px;margin:0 0 26px}
+.sign b{flex:none;background:#FF5A1F;color:#111110;font:700 12px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;transform:rotate(-2deg)}
+.sign i{flex:1;height:0;border-top:2px dashed #ffffff40}
+.sign em{flex:none;font:500 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#A8A49B;font-style:normal}
+.panel{background:rgba(11,12,16,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #ffffff14;padding:34px 36px}
+.hero{display:grid;gap:36px;align-items:center}
+@media (min-width:1000px){.hero{grid-template-columns:1.05fr 1fr}}
+.two{display:grid;gap:36px}
+@media (min-width:900px){.two{grid-template-columns:260px 1fr;align-items:start}}
 .k{font-size:12px;color:#A8A49B;margin:0 0 12px}
 h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0 0 16px;line-height:.95}
 h1{font-size:clamp(46px,7.4vw,104px)}h1 span{display:inline-block;transform:rotate(-3deg);color:#FF5A1F}
 h2{font-size:clamp(36px,5vw,64px)}
-p{line-height:1.65;color:#CFCBC2}
+p{line-height:1.65;color:#D9D5CC;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+h1,h2{text-shadow:0 2px 24px rgba(0,0,0,.45)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:1.5px solid #F2EFE8;background:transparent;color:#F2EFE8;font:700 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
 .btn.pri{background:#FF5A1F;border-color:#FF5A1F;color:#111110}
 .btn:hover{background:#F2EFE8;border-color:#F2EFE8;color:#111110}
@@ -40,19 +49,19 @@ p{line-height:1.65;color:#CFCBC2}
 .reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .reel button{position:absolute;inset:0;border:0;background:#000 center/cover;cursor:pointer}
 .reel button b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:#FF5A1F;display:flex;align-items:center;justify-content:center;font-size:24px;color:#111110}
-.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
 .work{text-decoration:none;display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .work:hover,.work:focus-visible{transform:translate(-3px,-4px) rotate(-1.2deg);box-shadow:10px 10px 0 #FF5A1F;outline:none}
 .work .th{aspect-ratio:16/9;background:#23211E center/cover}
-.work b{display:block;font-size:14px;line-height:1.3;margin:8px 0 2px}
+.work b{display:block;font-size:16px;line-height:1.3;margin:8px 0 2px}
 .work small{font-size:10px;color:#FF5A1F}
-.gear{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.gear{list-style:none;padding:0;margin:0;display:grid;gap:18px 34px}
+@media (min-width:900px){.gear{grid-template-columns:1fr 1fr}}
 .gear li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
 .gear svg{width:40px;height:40px}
 .gear b{display:block;font-size:18px;margin-bottom:2px}
 .gear p{margin:0;font-size:15px}
-.yago{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}
-.yago .ph{aspect-ratio:4/5;background:#23211E center/cover;transform:rotate(-1.5deg);box-shadow:10px 10px 0 #FF5A1F}
+.ph{aspect-ratio:4/5;background:#23211E center/cover;transform:rotate(-1.5deg);box-shadow:10px 10px 0 #FF5A1F}
 form{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
 label span{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#A8A49B;margin-bottom:4px}
 input,textarea,select{width:100%;background:rgba(0,0,0,.3);border:0;border-bottom:1.5px solid #4A4741;color:#F2EFE8;font:inherit;font-size:16px;padding:10px 4px;border-radius:0}
@@ -60,7 +69,8 @@ select{appearance:none;-webkit-appearance:none}select option{background:#111110}
 input:focus,textarea:focus,select:focus{outline:none;border-bottom-color:#FF5A1F}
 .full{grid-column:1/-1}.hp{position:absolute;left:-9999px}
 #lab-status{font-size:14px;color:#A8A49B;margin:0;align-self:center}
-.flag{position:absolute;right:28px;top:-58px;width:60px;height:70px}
+.flag{position:absolute;right:30px;top:24px;width:54px;height:64px}
+.summit{max-width:760px;margin:0 auto}
 .flag path.f{transform-origin:6px 8px;animation:wave 2.2s ease-in-out infinite}
 @keyframes wave{50%{transform:skewY(-6deg) scaleX(.92)}}
 /* Altímetro */
@@ -82,14 +92,14 @@ input:focus,textarea:focus,select:focus{outline:none;border-bottom-color:#FF5A1F
 .top a.mono{font-size:10px;color:#A8A49B}
 .hint{position:fixed;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;color:#CFCBC2;opacity:var(--hint,1);transition:opacity .4s}
 @media (max-width:760px){
- .camp{padding:16vh 20px 10vh}.card{padding:28px 20px}
+ .camp{padding:14vh 20px 12vh}.panel{padding:26px 20px}
  .alt{top:auto;bottom:0;left:0;right:0;transform:none;height:auto;background:rgba(13,15,20,.85);backdrop-filter:blur(6px);padding:10px 14px;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:12px}
  .alt .read{flex-direction:row;gap:12px;align-items:baseline;text-align:left}.alt .num{font-size:20px}
  .route{width:auto;flex:1;height:20px}.route::before{left:0;right:0;top:9px;bottom:auto;border-left:0;border-top:2px dashed #ffffff40}
  .route .done{left:0;top:9px;bottom:auto;height:2px;width:calc(var(--p,0)*100%)}
  .cmark{top:3px;transform:translateX(-50%)}.cmark span{display:none}
  .climber{bottom:auto;top:-4px;left:calc(var(--p,0)*100%);transform:translateX(-50%)}
- .yago{grid-template-columns:1fr}.yago .ph{max-width:200px}
+ .yago{grid-template-columns:1fr}.ph{max-width:200px}
  form{grid-template-columns:1fr}.top img{width:120px}.hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flag path.f{animation:none}}
@@ -113,16 +123,23 @@ input:focus,textarea:focus,select:focus{outline:none;border-bottom-color:#FF5A1F
 
 <main id="main">
  <section class="camp" id="base" data-alt="600" data-name="Campo base">
-  <div class="card" data-alt="Campo base · 600 m">
-   <p class="k mono">Editor de vídeo y videógrafo en Alicante · Cámara · Dron</p>
-   <h1>Historias que no caben en un <span>plano recto</span></h1>
-   <p>Esta es la ruta de Plano Aberrante. Sube conmigo: en cada campamento hay una parte de mi trabajo, y en la cima, la forma de hablar conmigo.</p>
-   <div class="reel" id="reel"><button type="button" aria-label="Reproducir el reel (se cargará Vimeo)" style="background-image:url('/thumbs/camino.webp')"><b>▶</b></button></div>
+  <div class="card">
+   <div class="sign"><b>Campo base · 600 m</b><i></i><em>Salida 06:00</em></div>
+   <div class="hero">
+    <div>
+     <p class="k mono">Editor de vídeo y videógrafo en Alicante · Cámara · Dron</p>
+     <h1>Historias que no caben en un <span>plano recto</span></h1>
+     <p>Esta es la ruta de Plano Aberrante. En cada campamento hay una parte de mi trabajo, y en la cima, la forma de hablar conmigo.</p>
+     <div class="row"><a class="btn pri" href="#c1">Empezar la subida ↓</a><a class="btn" href="#cima">Ir directo a la cima</a></div>
+    </div>
+    <div class="reel" id="reel"><button type="button" aria-label="Reproducir el reel (se cargará Vimeo)" style="background-image:url('/thumbs/camino.webp')"><b>▶</b></button></div>
+   </div>
   </div>
  </section>
 
  <section class="camp" id="c1" data-alt="850" data-name="Campamento I">
-  <div class="card" data-alt="Campamento I · 850 m">
+  <div class="card">
+   <div class="sign"><b>Campamento I · 850 m</b><i></i><em>6 trabajos</em></div>
    <p class="k mono">Lo que llevo en la mochila</p>
    <h2>Trabajos</h2>
    <div class="works" id="works"></div>
@@ -130,7 +147,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-bottom-color:#FF5A1F
  </section>
 
  <section class="camp" id="c2" data-alt="1100" data-name="Campamento II">
-  <div class="card" data-alt="Campamento II · 1.100 m">
+  <div class="card">
+   <div class="sign"><b>Campamento II · 1.100 m</b><i></i><em>Material</em></div>
    <p class="k mono">El material para la ruta</p>
    <h2>Qué hago</h2>
    <ul class="gear">
@@ -143,8 +161,9 @@ input:focus,textarea:focus,select:focus{outline:none;border-bottom-color:#FF5A1F
  </section>
 
  <section class="camp" id="c3" data-alt="1350" data-name="Campamento III">
-  <div class="card" data-alt="Campamento III · 1.350 m">
-   <div class="yago">
+  <div class="card">
+   <div class="sign"><b>Campamento III · 1.350 m</b><i></i><em>Tu guía</em></div>
+   <div class="two">
     <div class="ph" style="background-image:url('/yago-800.webp')" role="img" aria-label="Yago Ríos, editor de vídeo, en la montaña"></div>
     <div><p class="k mono">Quién te guía</p><h2>Hola, soy Yago</h2>
     <p>Edito vídeo desde 2019. Fui varios años editor principal de 8choPlay y trabajo con Control 3D. Me obsesionan el ritmo de un corte y el color de un plano.</p>
@@ -154,11 +173,13 @@ input:focus,textarea:focus,select:focus{outline:none;border-bottom-color:#FF5A1F
  </section>
 
  <section class="camp" id="cima" data-alt="1558" data-name="Cima">
-  <div class="card" data-alt="Cima · 1.558 m">
-   <svg class="flag" viewBox="0 0 60 70" aria-hidden="true"><path d="M6 6v62" stroke="#F2EFE8" stroke-width="3"/><path class="f" d="M7 8h40l-9 10 9 10H7z" fill="#FF5A1F"/></svg>
-   <p class="k mono">Has llegado arriba</p>
-   <h2>Hablemos</h2>
-   <form id="lab-form" novalidate>
+  <div class="card summit">
+   <div class="sign"><b>Cima · 1.558 m</b><i></i><em>Lo has conseguido</em></div>
+   <div class="panel" style="position:relative">
+    <svg class="flag" viewBox="0 0 60 70" aria-hidden="true"><path d="M6 6v62" stroke="#F2EFE8" stroke-width="3"/><path class="f" d="M7 8h40l-9 10 9 10H7z" fill="#FF5A1F"/></svg>
+    <p class="k mono">Has llegado arriba</p>
+    <h2>Hablemos</h2>
+    <form id="lab-form" novalidate>
     <label><span>Nombre</span><input name="name" autocomplete="name" required></label>
     <label><span>Correo</span><input name="email" type="email" autocomplete="email" required></label>
     <label class="full"><span>Presupuesto (opcional)</span><select name="budget"><option value="">Elige una opción</option><option value="lt500">Menos de 500 €</option><option value="500-1500">500 – 1.500 €</option><option value="1500-3000">1.500 – 3.000 €</option><option value="3000-6000">3.000 – 6.000 €</option><option value="gt6000">Más de 6.000 €</option><option value="unknown">Aún no lo sé</option></select></label>
@@ -166,7 +187,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-bottom-color:#FF5A1F
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn pri" type="submit">Enviar desde la cima</button><p id="lab-status" aria-live="polite"></p>
    </form>
-   <p class="mono" style="font-size:12px;margin-top:20px">yago@planoaberrante.com · +34 644 613 494</p>
+    <p class="mono" style="font-size:12px;margin-top:20px">yago@planoaberrante.com · +34 644 613 494</p>
+   </div>
   </div>
  </section>
 </main>
